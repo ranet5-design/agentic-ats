@@ -1,4 +1,4 @@
-"""Build the final report (DOCX + PDF) from eval/results/summary.json and the docs.
+﻿"""Build the final report (DOCX + PDF) from eval/results/summary.json and the docs.
 
     python scripts/build_report.py
 Outputs: docs/report/Agentic_ATS_Final_Report.docx and .pdf
@@ -22,6 +22,7 @@ TEAM = [("Rania Saleem", "629", "Ingestion & data quality; retrieval & ranking; 
          "LSA vs bge-m3: offline and CPU-only on any laptop, at the cost of weaker dense recall (measured: dense alone does not beat BM25)."),
         ("Sadia Imran", "241", "Agents & state machine; API, models registry & security; recruiter UI",
          "Feature-based evidence cross-scorer vs neural cross-encoder: every subscore is explainable and ablatable, at the cost of ontology dependence (see failure analysis).")]
+REPO = "https://github.com/ranet5-design/agentic-ats"
 COURSE = "Web Design and Development Lab - 7th semester (Section F)"
 INSTRUCTOR = "Haseeb ur Rehman"
 f3 = lambda x: f"{x:.3f}"
@@ -249,7 +250,7 @@ p("Reproducibility: python data/generate_dataset.py (seed 42) -> python scripts/
   "and the qrels with both annotators' grades in eval/results/qrels.tsv.")
 
 h1("10. Deliverables and demo")
-bl(["Source code: agentic-ats/ (clean clone: pip install -r requirements.txt; python run.py). Git repository with release tag v1.0.0.",
+bl([f"Source code: {REPO} (release tag v1.0.0). Clean clone: git clone, pip install -r requirements.txt, python run.py.",
     "Seeded offline data: 300 resumes (PDF, two-column PDF, DOCX, scanned PDF), 12 job descriptions, 50-resume parsing golden set.",
     "Evaluation: eval/results/ (summary.json, report.md, per_query.csv, qrels.tsv, charts).",
     "Documentation: README, requirements & traceability, architecture, threat model, 11 model cards, OpenAPI 3.1 spec, this report.",
@@ -280,7 +281,7 @@ def build_docx(path):
     t = d.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     t.add_run("Semester Project - Final Report").font.size = Pt(15)
     for line in [COURSE, f"Instructor: {INSTRUCTOR}", "Team: " + ", ".join(f"{a} ({b})" for a, b, _, _ in TEAM),
-                 f"Release v1.0.0 - {date.today().strftime('%d %B %Y')}"]:
+                 f"Release v1.0.0 - {date.today().strftime('%d %B %Y')}", REPO]:
         x = d.add_paragraph(line); x.alignment = WD_ALIGN_PARAGRAPH.CENTER
     d.add_page_break()
     for b in B:
@@ -338,7 +339,7 @@ def build_pdf(path):
     story = [Spacer(1, 1.6 * inch), Paragraph("Advanced Agentic Applicant Tracking System", title),
              Paragraph("Semester Project - Final Report", ParagraphStyle("st", parent=center, fontSize=15)), Spacer(1, 0.4 * inch)]
     for line in [COURSE, f"Instructor: {INSTRUCTOR}", "Team: " + ", ".join(f"{a} ({b})" for a, b, _, _ in TEAM),
-                 f"Release v1.0.0 - {date.today().strftime('%d %B %Y')}"]:
+                 f"Release v1.0.0 - {date.today().strftime('%d %B %Y')}", REPO]:
         story.append(Paragraph(escape(line), center))
     story.append(PageBreak())
     W = A4[0] - 1.6 * inch

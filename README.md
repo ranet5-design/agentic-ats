@@ -1,4 +1,4 @@
-# Agentic ATS — Advanced Agentic Applicant Tracking System
+﻿# Agentic ATS — Advanced Agentic Applicant Tracking System
 
 Given a job description, the system finds the right resumes, orders them defensibly, shows the evidence,
 and never lets the machine make a consequential call alone.
@@ -20,6 +20,8 @@ and never lets the machine make a consequential call alone.
 ## Quick start (clean clone)
 
 ```powershell
+git clone https://github.com/ranet5-design/agentic-ats.git
+cd agentic-ats
 pip install -r requirements.txt
 python run.py
 ```
