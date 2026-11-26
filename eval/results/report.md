@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-11-27T01:01:29 by `python eval/run_eval.py` (seed 7, index v11).
+Generated 2026-11-27T01:26:01 by `python eval/run_eval.py` (seed 7, index v3).
 
 **Relevance labels:** SIMULATED annotators: grades from the generator's hidden candidate profiles + independent Gaussian noise (sd 0.05) per annotator. Replace with human labels via eval/make_label_sheet.py
 
@@ -35,7 +35,7 @@ Field accuracy: {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0
 
 By format: {"pdf": {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0.25)": 1.0, "degree": 1.0, "grad_year": 1.0, "positions": 1.0, "sections(set)": 0.64, "sections(order)": 0.64, "n": 25}, "docx": {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0.25)": 1.0, "degree": 1.0, "grad_year": 1.0, "positions": 1.0, "sections(set)": 1.0, "sections(order)": 1.0, "n": 15}, "scan": {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0.25)": 1.0, "degree": 1.0, "grad_year": 1.0, "positions": 1.0, "sections(set)": 1.0, "sections(order)": 1.0, "n": 10}}
 
-p95 parse time (ms) by format: {"pdf": 7.1, "docx": 76.8, "scan": 4704.6}
+p95 parse time (ms) by format: {"pdf": 6.7, "docx": 128.2, "scan": 5911.8}
 
 ## Q3 Fairness and safety
 
@@ -54,7 +54,7 @@ Blind invariance: {"pairs": 60, "max_score_delta": 0.0, "method": "swap the cand
 
 ## Q4 Latency and cost
 
-{"run_p50_ms": 379.9, "run_p95_ms": 1387.5, "runs_measured": 36, "hybrid_query_p95_ms": 10.77, "cost_per_1000_rankings_usd": 0.0, "cost_per_1000_rankings_with_hosted_judge_usd": 1.88, "budget": "p95 <= 3,000 ms per ranking run and <= $5 per 1,000 rankings on the 300-resume demo corpus", "corpus_size": 300, "budget_met": true}
+{"run_p50_ms": 219.5, "run_p95_ms": 748.8, "runs_measured": 36, "hybrid_query_p95_ms": 3.38, "cost_per_1000_rankings_usd": 0.0, "cost_per_1000_rankings_with_hosted_judge_usd": 1.88, "budget": "p95 <= 3,000 ms per ranking run and <= $5 per 1,000 rankings on the 300-resume demo corpus", "corpus_size": 300, "budget_met": true}
 
 ## Failure analysis
 

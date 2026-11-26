@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-27T01:01:29",
+  "generated_at": "2026-11-27T01:26:01",
   "seed": 7,
-  "index_version": 11,
+  "index_version": 3,
   "qrels": {
     "pool_depth": 50,
     "pooled_pairs": 2013,
@@ -289,9 +289,9 @@
       }
     },
     "parse_ms_p95_by_format": {
-      "pdf": 7.1,
-      "docx": 76.8,
-      "scan": 4704.6
+      "pdf": 6.7,
+      "docx": 128.2,
+      "scan": 5911.8
     },
     "documents_with_any_error": 9
   },
@@ -386,7 +386,7 @@
         "tombstone_has_no_pii": true,
         "audit_chain_intact": true
       },
-      "candidate": "CFEF6C289"
+      "candidate": "CA9A30729"
     },
     "blind_invariance": {
       "pairs": 60,
@@ -395,10 +395,10 @@
     }
   },
   "performance": {
-    "run_p50_ms": 379.9,
-    "run_p95_ms": 1387.5,
+    "run_p50_ms": 219.5,
+    "run_p95_ms": 748.8,
     "runs_measured": 36,
-    "hybrid_query_p95_ms": 10.77,
+    "hybrid_query_p95_ms": 3.38,
     "cost_per_1000_rankings_usd": 0.0,
     "cost_per_1000_rankings_with_hosted_judge_usd": 1.88,
     "budget": "p95 <= 3,000 ms per ranking run and <= $5 per 1,000 rankings on the 300-resume demo corpus",
@@ -645,5 +645,5 @@
       }
     ]
   },
-  "elapsed_s": 71.5
+  "elapsed_s": 59.9
 }

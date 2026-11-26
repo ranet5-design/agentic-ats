@@ -19,7 +19,7 @@ import math
 import re
 from pathlib import Path
 
-from ..config import STORE_DIR
+from ..config import ROOT
 from ..parsing import skills as sk
 
 MODEL_ID = "evidence-cross-scorer-v1"
@@ -33,7 +33,7 @@ ROLE_SYNONYMS = {"sre": "devops", "site": "devops", "reliability": "devops", "ml
                  "full-stack": "full", "js": "javascript", "qa": "qa", "analyst": "analyst", "scientist": "scientist",
                  "ux": "ux", "ui": "ux", "designer": "designer", "frontend": "frontend", "front-end": "frontend",
                  "backend": "backend", "back-end": "backend", "android": "mobile", "ios": "mobile", "mobile": "mobile"}
-CALIB_PATH = STORE_DIR / "calibration.json"
+CALIB_PATH = ROOT / "eval" / "results" / "calibration.json"  # fitted by eval/run_eval.py, versioned with the results
 
 
 def _role_terms(text):

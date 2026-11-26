@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:00,352
+Hello.
+
+2
+00:00:00,352 --> 00:00:04,881
+This is our semester project, the Advanced Agentic Applicant Tracking System.
+
+3
+00:00:04,881 --> 00:00:08,822
+A hiring team often receives hundreds of applications for one role.
+
+4
+00:00:08,822 --> 00:00:18,232
+A keyword filter throws away strong candidates who worded their experience differently, and a plain language model reads every resume slowly and inconsistently.
+
+5
+00:00:18,232 --> 00:00:19,820
+Our system sits in between.
+
+6
+00:00:19,820 --> 00:00:30,172
+Given a job description, it finds the right resumes, orders them defensibly, shows the evidence for every claim, and never lets the machine make a consequential decision alone.
+
+7
+00:00:30,172 --> 00:00:37,406
+Everything you will see runs offline on a laptop, on a seeded dataset of three hundred resumes and twelve job descriptions.
+
+8
+00:00:38,218 --> 00:00:39,775
+Here is the architecture.
+
+9
+00:00:39,775 --> 00:00:42,267
+The engineering is deliberately layered.
+
+10
+00:00:42,267 --> 00:00:50,678
+Classic retrieval does the broad and cheap work: BM25 catches exact terms and acronyms, and a dense embedding model catches paraphrase.
+
+11
+00:00:50,678 --> 00:00:56,409
+Reciprocal rank fusion combines the two lists without pretending their scores share a scale.
+
+12
+00:00:56,409 --> 00:01:04,820
+Then a stronger evidence cross-scorer reads the job and each resume together, but only for the top fifty, because it is more expensive.
+
+13
+00:01:04,820 --> 00:01:12,607
+Seven agents run the workflow: a planner, an extractor, a retriever, a ranker, a critic, a compliance agent and an explainer.
+
+14
+00:01:12,607 --> 00:01:17,467
+An explicit state machine, not a free running loop, decides what happens next.
+
+15
+00:01:17,467 --> 00:01:24,008
+Every state is checkpointed, there are caps on steps, iterations and time, and every tool call is traced.
+
+16
+00:01:24,828 --> 00:01:25,603
+Let's use it.
+
+17
+00:01:25,603 --> 00:01:27,094
+I sign in as a recruiter.
+
+18
+00:01:27,094 --> 00:01:33,238
+Authentication uses salted password hashes and signed tokens, and every role has different permissions.
+
+19
+00:01:33,238 --> 00:01:35,445
+The jobs page lists the twelve roles.
+
+20
+00:01:35,445 --> 00:01:44,093
+For each one, the extractor agent has already pulled out the must-have skills and the minimum years of experience from the recruiter's own prose.
+
+21
+00:01:44,921 --> 00:01:46,037
+First, ingestion.
+
+22
+00:01:46,037 --> 00:01:51,551
+I drop in two new resumes: a normal PDF and a scanned PDF with no text layer at all.
+
+23
+00:01:51,551 --> 00:01:55,227
+The system reads the resume as a document, not a string.
+
+24
+00:01:55,227 --> 00:02:03,105
+For the scan, it falls back to optical character recognition, repairs the missing spaces between words, and keeps going.
+
+25
+00:02:03,105 --> 00:02:09,406
+Both files are parsed, checked for duplicates, and the search index is rebuilt as a new version.
+
+26
+00:02:10,218 --> 00:02:12,481
+Here is a scanned resume after OCR.
+
+27
+00:02:12,481 --> 00:02:23,409
+Every extracted field carries its page, the extraction method, a confidence score and the exact character span it came from, so any claim can be traced back to the page.
+
+28
+00:02:23,409 --> 00:02:30,393
+Skills are normalised through our ontology, so k8s, EKS and container orchestration all count as Kubernetes.
+
+29
+00:02:30,393 --> 00:02:34,984
+Green skills are backed by real experience; amber ones are only listed.
+
+30
+00:02:34,984 --> 00:02:43,714
+On our fifty resume golden set, contact fields, years and degrees were extracted perfectly, and skill extraction reached an F1 of 0.96.
+
+31
+00:02:43,714 --> 00:02:51,474
+Below, you can see the blinded text the ranker actually sees: name, contact details and protected attributes are masked.
+
+32
+00:02:52,296 --> 00:02:53,392
+Now the main flow.
+
+33
+00:02:53,392 --> 00:02:56,741
+I rank candidates for the senior backend engineer role.
+
+34
+00:02:56,741 --> 00:03:01,854
+The request is asynchronous: the API returns immediately and the page polls the run.
+
+35
+00:03:01,854 --> 00:03:04,777
+In about a second we have a shortlist of twenty.
+
+36
+00:03:04,777 --> 00:03:12,813
+Each bar is the decomposed score: must-haves, nice-to-haves, experience, title fit and semantic similarity, with documented weights.
+
+37
+00:03:12,813 --> 00:03:17,987
+Next to it is a calibrated probability of relevance, and the system's recommendation.
+
+38
+00:03:17,987 --> 00:03:24,440
+Notice candidate number one: the compliance agent found a hidden prompt injection in white one point text.
+
+39
+00:03:24,440 --> 00:03:32,172
+It is flagged for manual review, and the injected line was excluded from scoring, so the rank comes only from genuine evidence.
+
+40
+00:03:32,172 --> 00:03:34,972
+I can move through the list with the keyboard.
+
+41
+00:03:35,780 --> 00:03:38,707
+Opening a candidate shows the explanation drawer.
+
+42
+00:03:38,707 --> 00:03:44,442
+The score breakdown multiplies each subscore by its weight, so the total can be checked by hand.
+
+43
+00:03:44,442 --> 00:03:53,043
+We show where the candidate ranked in BM25 and in dense retrieval, the top matching terms, and the exact model ids that produced each judgement.
+
+44
+00:03:53,043 --> 00:03:59,853
+When a reviewer asks why rank two beats rank three, the answer is right here: the difference in each contribution.
+
+45
+00:03:59,853 --> 00:04:06,603
+Scrolling down, every requirement lists its evidence: the sentence, the page, the section and the character span.
+
+46
+00:04:06,603 --> 00:04:10,426
+If I click show on page, the exact span lights up in the resume.
+
+47
+00:04:10,426 --> 00:04:14,487
+Gaps are listed honestly, like a candidate below the required years.
+
+48
+00:04:15,296 --> 00:04:16,950
+The system only recommends.
+
+49
+00:04:16,950 --> 00:04:22,401
+If the recruiter wants to reject this candidate, they can only request it, with a reason.
+
+50
+00:04:22,401 --> 00:04:23,625
+Nothing changes yet.
+
+51
+00:04:23,625 --> 00:04:30,178
+A rejection, an offer or an advance always needs an authenticated approval from a different hiring manager.
+
+52
+00:04:30,983 --> 00:04:32,975
+This is the agent trace for the run.
+
+53
+00:04:32,975 --> 00:04:40,883
+Each step shows the state, the agent, its latency, the outcome and the next state, along with every tool call and the models that actually ran.
+
+54
+00:04:40,883 --> 00:04:47,410
+On the right is the state machine itself and the tool registry, which lists which agent is allowed to call which tool.
+
+55
+00:04:48,218 --> 00:04:51,635
+The model registry is a contract, not a page in the report.
+
+56
+00:04:51,635 --> 00:04:59,454
+The models endpoint lists every model that can touch a run, with version, task, licence, cost and latency measured live on this server.
+
+57
+00:04:59,454 --> 00:05:07,042
+The optional hosted language model judge is shown as unavailable, so the local fallback is used and the system stays fully offline.
+
+58
+00:05:07,042 --> 00:05:12,487
+Each model also has a card with its training data, evaluation numbers, known limits and owner.
+
+59
+00:05:13,296 --> 00:05:15,282
+Now I sign in as the hiring manager.
+
+60
+00:05:15,282 --> 00:05:23,994
+The pending rejection appears in the approvals queue, together with the system's own recommendation, so any disagreement between human and machine is visible.
+
+61
+00:05:23,994 --> 00:05:30,170
+The manager approves, and the decision is signed with a signature that binds the approver to the exact decision.
+
+62
+00:05:30,170 --> 00:05:33,037
+The requester could never approve their own request.
+
+63
+00:05:33,037 --> 00:05:38,551
+Every action is written to an append only, hash chained audit log, and the chain verifies as intact.
+
+64
+00:05:39,375 --> 00:05:40,719
+Finally, the evidence.
+
+65
+00:05:40,719 --> 00:05:51,599
+We evaluated on thirty six queries, built from the twelve job descriptions in three phrasings, with relevance judgements pooled from every variant and labelled by two annotators.
+
+66
+00:05:51,599 --> 00:05:57,039
+Hybrid retrieval with reranking reaches an n D C G at ten of 0.93, against 0.77 for BM25.
+
+67
+00:05:57,039 --> 00:06:00,889
+That is a 21 percent gain, and it is statistically significant.
+
+68
+00:06:00,889 --> 00:06:09,874
+We report the losses too: dense retrieval alone does not beat BM25, and for the QA role the reranker lost because the extractor missed a must-have.
+
+69
+00:06:09,874 --> 00:06:23,749
+The fairness slices stay above the four fifths line, the injection suite detected 9 of 12 attacks with no rank changes, and a full ranking takes about one and a half seconds at the ninety fifth percentile, at zero cost offline.
+
+70
+00:06:23,749 --> 00:06:29,739
+One honest limitation: our relevance labels are simulated until we replace them with human labels.
+
+71
+00:06:30,561 --> 00:06:33,334
+Privacy is demonstrated, not just described.
+
+72
+00:06:33,334 --> 00:06:36,485
+Here the manager erases the candidate we uploaded.
+
+73
+00:06:36,485 --> 00:06:46,188
+The file, the parsed data, the index entries and copies in past runs are all removed, and only a tombstone without personal data remains in the audit log.
+
+74
+00:06:47,014 --> 00:07:02,253
+To summarise: hybrid retrieval with a measured, significant gain; a decomposed, explainable score; seven agents on an explicit state machine with checkpoints and traces; a model registry; and a human who decides and signs every consequential action.
+
+75
+00:07:02,253 --> 00:07:08,312
+The code, the tests, the evaluation and the report are in our repository at version one point zero.
+
+76
+00:07:08,312 --> 00:07:09,720
+Thank you for watching.

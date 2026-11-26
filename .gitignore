@@ -4,3 +4,5 @@ __pycache__/
 store/
 eval/labels/*.tsv
 *.sqlite3*
+docs/demo/_work/
+docs/demo/*.mp4
