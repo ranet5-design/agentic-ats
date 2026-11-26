@@ -39,13 +39,21 @@ Demo accounts (local test data only — change them for any real use):
 | Hiring manager (approver) | manager@ats.local | Manager#2026 |
 | Admin | admin@ats.local | Admin#2026 |
 
+## Human relevance labelling (two annotators)
+
+Sign in as `rania@ats.local` / `RaniaLabels#2026` (annotator A) or `sadia@ats.local` / `SadiaLabels#2026` (annotator B), open **Labelling**, and grade each (job, resume) pair 3/2/1/0 with the keyboard (`u` undoes). Each annotator sees the pairs in their own random order and never sees the system's scores. When both have finished, run `python eval/run_eval.py`: it exports `eval/labels/human_real_A.tsv` / `human_real_B.tsv`, computes Cohen's kappa and the metrics for the real-posting query set from your labels. Change these passwords for any real use.
+
+## Real job postings
+
+`python data/fetch_real_jobs.py` downloads the 12 public postings listed in `data/jobs_real/sources.json` from the companies' public Greenhouse job boards (the text is the employers' and is cached locally only, never committed). `run.py` does this automatically on first start when the cache is missing.
+
 ## Reproduce everything
 
 ```powershell
 python data/generate_dataset.py   # regenerate the seeded corpus (deterministic, seed 42)
 python scripts/reset_store.py     # wipe store/ and ingest the 300 resumes, build index v1
 python eval/run_eval.py           # full evaluation -> eval/results/ (summary.json, report.md, charts)
-python -m pytest -q tests         # 35 requirement-traced tests
+python -m pytest -q tests         # 36 requirement-traced tests
 ```
 
 Optional:

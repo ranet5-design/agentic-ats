@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T01:26:01",
+  "generated_at": "2026-11-27T02:16:27",
   "seed": 7,
   "index_version": 3,
   "qrels": {
@@ -225,6 +225,285 @@
     },
     "pass_line_10pct_significant": true
   },
+  "real_job_postings": {
+    "label_source": "SIMULATED (role mapping to the synthetic counterpart job) - human labelling in progress: A 0/220, B 0/220. Re-run when both are complete.",
+    "human_labels": false,
+    "n_queries": 12,
+    "pool_depth": 10,
+    "pooled_pairs": 220,
+    "cohen_kappa": 0.6835,
+    "weighted_kappa_linear": 0.8367,
+    "pairs_differing_by_more_than_1": 0,
+    "sources": [
+      {
+        "id": "R01",
+        "company": "coinbase",
+        "title": "Senior Software Engineer, Backend (Consumer - Growth Foundations)",
+        "url": "https://www.coinbase.com/careers/positions/8092651?gh_jid=8092651"
+      },
+      {
+        "id": "R02",
+        "company": "databricks",
+        "title": "Senior Software Frontend Engineer \u2013 Dashboards",
+        "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8230883002"
+      },
+      {
+        "id": "R03",
+        "company": "cloudflare",
+        "title": "Senior Machine Learning Engineer",
+        "url": "https://boards.greenhouse.io/cloudflare/jobs/8042034?gh_jid=8042034"
+      },
+      {
+        "id": "R04",
+        "company": "cloudflare",
+        "title": "Data Scientist",
+        "url": "https://boards.greenhouse.io/cloudflare/jobs/8275927?gh_jid=8275927"
+      },
+      {
+        "id": "R05",
+        "company": "databricks",
+        "title": "Sr. IT Site Reliability Software Engineer",
+        "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8493168002"
+      },
+      {
+        "id": "R06",
+        "company": "gomotive",
+        "title": "Data Analyst II",
+        "url": "https://job-boards.greenhouse.io/gomotive/jobs/8858120002"
+      },
+      {
+        "id": "R07",
+        "company": "cloudflare",
+        "title": "Senior Data Engineer, Cloudforce One",
+        "url": "https://boards.greenhouse.io/cloudflare/jobs/8395358?gh_jid=8395358"
+      },
+      {
+        "id": "R08",
+        "company": "airbnb",
+        "title": "Senior Mobile Software Engineer, Quality Engineering",
+        "url": "https://careers.airbnb.com/positions/7453190?gh_jid=7453190"
+      },
+      {
+        "id": "R09",
+        "company": "robinhood",
+        "title": "Senior Quality Engineer",
+        "url": "https://boards.greenhouse.io/robinhood/jobs/8329677?t=gh_src=&gh_jid=8329677"
+      },
+      {
+        "id": "R10",
+        "company": "robinhood",
+        "title": "Senior Offensive Security Engineer",
+        "url": "https://boards.greenhouse.io/robinhood/jobs/8202858?t=gh_src=&gh_jid=8202858"
+      },
+      {
+        "id": "R11",
+        "company": "databricks",
+        "title": "Sr. Product Manager, Databricks AI",
+        "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8136204002"
+      },
+      {
+        "id": "R12",
+        "company": "databricks",
+        "title": "Senior Software Engineer - Fullstack",
+        "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8029679002"
+      }
+    ],
+    "variants": {
+      "bm25": {
+        "nDCG@10": {
+          "mean": 0.544,
+          "ci95": [
+            0.4131,
+            0.6683
+          ]
+        },
+        "MRR": {
+          "mean": 0.7806,
+          "ci95": [
+            0.5806,
+            0.9583
+          ]
+        },
+        "P@10": {
+          "mean": 0.6,
+          "ci95": [
+            0.425,
+            0.7667
+          ]
+        }
+      },
+      "dense": {
+        "nDCG@10": {
+          "mean": 0.6918,
+          "ci95": [
+            0.5817,
+            0.7878
+          ]
+        },
+        "MRR": {
+          "mean": 0.9583,
+          "ci95": [
+            0.875,
+            1.0
+          ]
+        },
+        "P@10": {
+          "mean": 0.7417,
+          "ci95": [
+            0.5915,
+            0.8667
+          ]
+        },
+        "vs_bm25": {
+          "rel_gain_pct": 27.17,
+          "p_value": 0.06309,
+          "wins_ties_losses": [
+            7,
+            0,
+            5
+          ]
+        }
+      },
+      "hybrid": {
+        "nDCG@10": {
+          "mean": 0.6165,
+          "ci95": [
+            0.5078,
+            0.7147
+          ]
+        },
+        "MRR": {
+          "mean": 0.8542,
+          "ci95": [
+            0.6875,
+            1.0
+          ]
+        },
+        "P@10": {
+          "mean": 0.6667,
+          "ci95": [
+            0.5167,
+            0.8
+          ]
+        },
+        "vs_bm25": {
+          "rel_gain_pct": 13.33,
+          "p_value": 0.05489,
+          "wins_ties_losses": [
+            7,
+            0,
+            5
+          ]
+        }
+      },
+      "hybrid+rerank": {
+        "nDCG@10": {
+          "mean": 0.838,
+          "ci95": [
+            0.7819,
+            0.8947
+          ]
+        },
+        "MRR": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "P@10": {
+          "mean": 0.7917,
+          "ci95": [
+            0.675,
+            0.9
+          ]
+        },
+        "vs_bm25": {
+          "rel_gain_pct": 54.04,
+          "p_value": 0.0006,
+          "wins_ties_losses": [
+            12,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "per_query_nDCG@10": {
+      "R01-real": {
+        "bm25": 0.5526,
+        "dense": 0.4266,
+        "hybrid": 0.5024,
+        "hybrid+rerank": 0.7345
+      },
+      "R02-real": {
+        "bm25": 0.7624,
+        "dense": 0.7453,
+        "hybrid": 0.7058,
+        "hybrid+rerank": 0.8212
+      },
+      "R03-real": {
+        "bm25": 0.852,
+        "dense": 0.9225,
+        "hybrid": 0.9094,
+        "hybrid+rerank": 0.8665
+      },
+      "R04-real": {
+        "bm25": 0.435,
+        "dense": 0.9008,
+        "hybrid": 0.685,
+        "hybrid+rerank": 0.9636
+      },
+      "R05-real": {
+        "bm25": 0.7028,
+        "dense": 0.6751,
+        "hybrid": 0.6899,
+        "hybrid+rerank": 0.9456
+      },
+      "R06-real": {
+        "bm25": 0.6649,
+        "dense": 0.8477,
+        "hybrid": 0.7346,
+        "hybrid+rerank": 1.0
+      },
+      "R07-real": {
+        "bm25": 0.2127,
+        "dense": 0.692,
+        "hybrid": 0.5154,
+        "hybrid+rerank": 0.9317
+      },
+      "R08-real": {
+        "bm25": 0.6706,
+        "dense": 0.5572,
+        "hybrid": 0.6693,
+        "hybrid+rerank": 0.7014
+      },
+      "R09-real": {
+        "bm25": 0.175,
+        "dense": 0.2849,
+        "hybrid": 0.1984,
+        "hybrid+rerank": 0.7954
+      },
+      "R10-real": {
+        "bm25": 0.7945,
+        "dense": 0.7436,
+        "hybrid": 0.7849,
+        "hybrid+rerank": 0.8354
+      },
+      "R11-real": {
+        "bm25": 0.218,
+        "dense": 0.7027,
+        "hybrid": 0.3557,
+        "hybrid+rerank": 0.7479
+      },
+      "R12-real": {
+        "bm25": 0.4876,
+        "dense": 0.8038,
+        "hybrid": 0.6475,
+        "hybrid+rerank": 0.7124
+      }
+    }
+  },
   "calibration": {
     "a": 14.2689,
     "b": -6.8142,
@@ -289,9 +568,9 @@
       }
     },
     "parse_ms_p95_by_format": {
-      "pdf": 6.7,
-      "docx": 128.2,
-      "scan": 5911.8
+      "pdf": 13.7,
+      "docx": 256.4,
+      "scan": 9833.1
     },
     "documents_with_any_error": 9
   },
@@ -386,7 +665,7 @@
         "tombstone_has_no_pii": true,
         "audit_chain_intact": true
       },
-      "candidate": "CA9A30729"
+      "candidate": "CC62B1396"
     },
     "blind_invariance": {
       "pairs": 60,
@@ -395,10 +674,10 @@
     }
   },
   "performance": {
-    "run_p50_ms": 219.5,
-    "run_p95_ms": 748.8,
+    "run_p50_ms": 374.7,
+    "run_p95_ms": 1572.4,
     "runs_measured": 36,
-    "hybrid_query_p95_ms": 3.38,
+    "hybrid_query_p95_ms": 10.59,
     "cost_per_1000_rankings_usd": 0.0,
     "cost_per_1000_rankings_with_hosted_judge_usd": 1.88,
     "budget": "p95 <= 3,000 ms per ranking run and <= $5 per 1,000 rankings on the 300-resume demo corpus",
@@ -645,5 +924,5 @@
       }
     ]
   },
-  "elapsed_s": 59.9
+  "elapsed_s": 98.5
 }

@@ -22,4 +22,4 @@ Disabled in the offline evaluation (no API key) - the registry marks it unavaila
 ## Known limits
 Network and key required; may refuse or time out (handled by fallback); susceptible in principle to injections the regex misses, which is why it is advisory only.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

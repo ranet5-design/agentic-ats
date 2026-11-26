@@ -14,7 +14,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 282.3
+  "parse_ms": 267.8
  },
  {
   "id": "C002",
@@ -31,7 +31,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 321.0
+  "parse_ms": 642.7
  },
  {
   "id": "C003",
@@ -48,7 +48,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.9
+  "parse_ms": 7.3
  },
  {
   "id": "C004",
@@ -65,7 +65,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 4.2
+  "parse_ms": 10.6
  },
  {
   "id": "C005",
@@ -82,7 +82,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.982,
-  "parse_ms": 6364.3
+  "parse_ms": 11162.8
  },
  {
   "id": "C006",
@@ -99,7 +99,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 6.4
+  "parse_ms": 9.3
  },
  {
   "id": "C007",
@@ -116,7 +116,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 37.1
+  "parse_ms": 69.1
  },
  {
   "id": "C008",
@@ -135,7 +135,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.6
+  "parse_ms": 9.5
  },
  {
   "id": "C009",
@@ -152,7 +152,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 28.6
+  "parse_ms": 51.1
  },
  {
   "id": "C010",
@@ -169,7 +169,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.983,
-  "parse_ms": 4595.1
+  "parse_ms": 5531.2
  },
  {
   "id": "C011",
@@ -191,7 +191,7 @@
    "communication"
   ],
   "confidence": 0.99,
-  "parse_ms": 4.8
+  "parse_ms": 4.6
  },
  {
   "id": "C012",
@@ -208,7 +208,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 28.3
+  "parse_ms": 35.0
  },
  {
   "id": "C013",
@@ -225,7 +225,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 4.6
+  "parse_ms": 6.5
  },
  {
   "id": "C014",
@@ -242,7 +242,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 5.1
+  "parse_ms": 6.5
  },
  {
   "id": "C015",
@@ -259,7 +259,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.977,
-  "parse_ms": 5358.8
+  "parse_ms": 5450.2
  },
  {
   "id": "C016",
@@ -276,7 +276,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 6.8
+  "parse_ms": 4.2
  },
  {
   "id": "C017",
@@ -293,7 +293,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 45.6
+  "parse_ms": 33.6
  },
  {
   "id": "C018",
@@ -310,7 +310,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 5.6
+  "parse_ms": 3.6
  },
  {
   "id": "C019",
@@ -327,7 +327,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 32.9
+  "parse_ms": 27.1
  },
  {
   "id": "C020",
@@ -349,7 +349,7 @@
    "rest_api"
   ],
   "confidence": 0.972,
-  "parse_ms": 4691.0
+  "parse_ms": 4970.9
  },
  {
   "id": "C021",
@@ -366,7 +366,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.7
+  "parse_ms": 4.4
  },
  {
   "id": "C022",
@@ -385,7 +385,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 38.9
+  "parse_ms": 41.3
  },
  {
   "id": "C023",
@@ -423,7 +423,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.1
+  "parse_ms": 3.4
  },
  {
   "id": "C025",
@@ -440,7 +440,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.971,
-  "parse_ms": 3204.1
+  "parse_ms": 3331.1
  },
  {
   "id": "C026",
@@ -457,7 +457,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 4.8
+  "parse_ms": 4.7
  },
  {
   "id": "C027",
@@ -474,7 +474,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 25.4
+  "parse_ms": 34.0
  },
  {
   "id": "C028",
@@ -493,7 +493,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 5.0
+  "parse_ms": 3.6
  },
  {
   "id": "C029",
@@ -510,7 +510,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 23.1
+  "parse_ms": 23.4
  },
  {
   "id": "C030",
@@ -527,7 +527,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.979,
-  "parse_ms": 3436.2
+  "parse_ms": 5763.8
  },
  {
   "id": "C031",
@@ -544,7 +544,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 4.8
+  "parse_ms": 13.9
  },
  {
   "id": "C032",
@@ -561,7 +561,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 33.6
+  "parse_ms": 65.4
  },
  {
   "id": "C033",
@@ -580,7 +580,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 4.0
+  "parse_ms": 6.3
  },
  {
   "id": "C034",
@@ -599,7 +599,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.5
+  "parse_ms": 10.0
  },
  {
   "id": "C035",
@@ -616,7 +616,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.976,
-  "parse_ms": 4093.7
+  "parse_ms": 7289.0
  },
  {
   "id": "C036",
@@ -633,7 +633,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 5.0
+  "parse_ms": 10.8
  },
  {
   "id": "C037",
@@ -650,7 +650,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 31.3
+  "parse_ms": 87.4
  },
  {
   "id": "C038",
@@ -667,7 +667,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 4.9
+  "parse_ms": 12.3
  },
  {
   "id": "C039",
@@ -686,7 +686,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 26.4
+  "parse_ms": 90.8
  },
  {
   "id": "C040",
@@ -706,7 +706,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.975,
-  "parse_ms": 3513.8
+  "parse_ms": 7888.7
  },
  {
   "id": "C041",
@@ -725,7 +725,7 @@
    "django"
   ],
   "confidence": 0.99,
-  "parse_ms": 5.6
+  "parse_ms": 9.4
  },
  {
   "id": "C042",
@@ -744,7 +744,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 31.9
+  "parse_ms": 75.7
  },
  {
   "id": "C043",
@@ -761,7 +761,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.3
+  "parse_ms": 13.0
  },
  {
   "id": "C044",
@@ -780,7 +780,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.4
+  "parse_ms": 9.3
  },
  {
   "id": "C045",
@@ -799,7 +799,7 @@
   ],
   "skill_fn": [],
   "confidence": 0.973,
-  "parse_ms": 2983.3
+  "parse_ms": 6851.1
  },
  {
   "id": "C046",
@@ -816,7 +816,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.99,
-  "parse_ms": 3.6
+  "parse_ms": 12.0
  },
  {
   "id": "C047",
@@ -833,7 +833,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.988,
-  "parse_ms": 26.5
+  "parse_ms": 61.7
  },
  {
   "id": "C048",
@@ -854,7 +854,7 @@
    "communication"
   ],
   "confidence": 0.99,
-  "parse_ms": 4.8
+  "parse_ms": 11.0
  },
  {
   "id": "C049",
@@ -871,7 +871,7 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.989,
-  "parse_ms": 28.8
+  "parse_ms": 84.7
  },
  {
   "id": "C050",
@@ -888,6 +888,6 @@
   "skill_fp": [],
   "skill_fn": [],
   "confidence": 0.966,
-  "parse_ms": 3565.8
+  "parse_ms": 8208.0
  }
 ]

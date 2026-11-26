@@ -59,21 +59,64 @@ def ingest(path, actor="system", candidate_id=None, source="upload", copy=True):
                                                                      for k, v in flags.items()}}
 
 
+_H_NICE = re.compile(r"nice[- ]to[- ]have|preferred|bonus|\bplus\b|desirable|extra credit|ideally|good to have", re.I)
+_H_MUST = re.compile(r"requirement|qualification|must[- ]have|look(ing)? for|what you('ll)? need|what you bring|who you are|"
+                     r"about you|you have|you('ll)? bring|you might be|skills|experience", re.I)
+_H_RESP = re.compile(r"about the role|what you('ll)? do|responsibilit|day[- ]to[- ]day|in this role|you will|the opportunity|"
+                     r"what you('ll)? work on|your impact", re.I)
+_H_BOIL = re.compile(r"about|benefit|perk|pay|compensation|salary|equal|diversity|inclusion|commitment|compliance|privacy|"
+                     r"location|equity|time off|health|why join|what makes|mission|culture|values|accommodat|team", re.I)
+
+
+def _jd_sections(text):
+    """Split a job description into (category, text) blocks using its heading lines.
+    Categories: must, nice, resp (responsibilities), boiler (company/benefits/EEO), intro."""
+    out, cat, buf = [], "intro", []
+    for ln in text.splitlines():
+        s = ln.strip().rstrip(":")
+        heading = (0 < len(s) < 70 and len(s.split()) <= 9 and not ln.strip().startswith(("-", "*", "•"))
+                   and not s.endswith(".") and not re.match(r"^\d", s))
+        new = None
+        if heading:
+            if re.search(r"about the role", s, re.I):
+                new = "resp"
+            elif _H_NICE.search(s):
+                new = "nice"
+            elif _H_MUST.search(s):
+                new = "must"
+            elif _H_RESP.search(s):
+                new = "resp"
+            elif _H_BOIL.search(s):
+                new = "boiler"
+        if new:
+            out.append((cat, "\n".join(buf)))
+            cat, buf = new, [ln]
+        else:
+            buf.append(ln)
+    out.append((cat, "\n".join(buf)))
+    return out
+
+
 def extract_job_spec(title, text):
-    """JD extractor: title, must-have and nice-to-have canonical skills, minimum years."""
+    """JD extractor: title, must-have and nice-to-have canonical skills, minimum years.
+
+    Section-aware: skills under requirement-type headings are must-haves; skills under preferred/bonus headings and
+    responsibilities are nice-to-haves; company boilerplate (about us, benefits, pay, equal-opportunity) is ignored -
+    real postings mention products and tools there that are not requirements. Unstructured text falls back to
+    'everything is a must-have'."""
+    secs = _jd_sections(text)
+    get = lambda cats: "\n".join(t for c, t in secs if c in cats)
+    must_txt, nice_txt = get({"must"}), get({"nice"})
+    skills = lambda t: list(dict.fromkeys(x["skill"] for x in sk.find_skills(t)))
+    must = skills(must_txt)
+    nice = [s for s in skills(nice_txt) if s not in must]
+    if not must and nice:  # posting lists only 'desirable' skills: those are its de-facto requirements
+        must, nice = nice, []
+    elif not must:  # unstructured JD: everything except boilerplate is a must-have
+        must = skills(get({"intro", "resp"}))
+        nice = []
     low = text.lower()
-    must_txt, nice_txt = text, ""
-    m = re.search(r"(requirements|must[ -]have|what you need|qualifications)", low)
-    n = re.search(r"(nice[ -]to[ -]have|preferred|bonus|desirable)", low)
-    if m and n and n.start() > m.start():
-        must_txt, nice_txt = text[m.start():n.start()], text[n.start():]
-    elif m:
-        must_txt = text[m.start():]
-    must = [s for s in dict.fromkeys(x["skill"] for x in sk.find_skills(must_txt))]
-    nice = [s for s in dict.fromkeys(x["skill"] for x in sk.find_skills(nice_txt)) if s not in must]
-    if not must:  # unstructured JD: treat everything as must-have
-        must = [s for s in dict.fromkeys(x["skill"] for x in sk.find_skills(text))]
-    ym = re.search(r"(\d+)\s*\+?\s*(years|yrs)", low)
+    ym = re.search(r"(\d+)\s*\+?\s*(years|yrs)", must_txt.lower()) or re.search(r"(\d+)\s*\+?\s*(years|yrs)", low)
     spans = {s: next(([x["start"], x["end"]] for x in sk.find_skills(text) if x["skill"] == s), None) for s in must + nice}
     return {"title": title or text.strip().split("\n", 1)[0][:120], "must": must, "nice": nice,
             "min_years": int(ym.group(1)) if ym else 0, "skill_spans": spans,
@@ -130,7 +173,7 @@ def seed(force=False):
     create_user("admin@ats.local", "Asma Admin", "admin", "Admin#2026")
     n = db.q("SELECT COUNT(*) c FROM candidates", one=True)["c"]
     if n and not force:
-        return {"seeded": False, "candidates": n}
+        return {"seeded": False, "candidates": n, **seed_real_jobs()}
     for j in json.loads((DATA_DIR / "jobs" / "jobs.json").read_text()):
         create_job(j["title"], (DATA_DIR / "jobs" / j["file"]).read_text(encoding="utf-8"), "seed", job_id=j["id"])
     manifest = json.loads((DATA_DIR / "resumes" / "manifest.json").read_text())
@@ -139,4 +182,24 @@ def seed(force=False):
         if (i + 1) % 25 == 0:
             print(f"  ingested {i + 1}/{len(manifest)}", flush=True)
     build_from_db("seed")
-    return {"seeded": True, "candidates": len(manifest)}
+    return {"seeded": True, "candidates": len(manifest), **seed_real_jobs()}
+
+
+def seed_real_jobs():
+    """Load the real public job postings (data/fetch_real_jobs.py) as jobs R01-R12, create the two annotator
+    accounts and build the human-labelling pool. Safe to call repeatedly."""
+    from .auth import create_user
+    from . import labelling
+    create_user("rania@ats.local", "Rania Saleem (annotator A)", "recruiter", "RaniaLabels#2026")
+    create_user("sadia@ats.local", "Sadia Imran (annotator B)", "recruiter", "SadiaLabels#2026")
+    src = DATA_DIR / "jobs_real" / "sources.json"
+    if not src.exists():
+        return {"real_jobs": 0}
+    n = 0
+    for rid, s in json.loads(src.read_text()).items():
+        f = DATA_DIR / "jobs_real" / "cache" / f"{rid}.txt"
+        if f.exists() and not db.q("SELECT id FROM jobs WHERE id=?", (rid,), one=True):
+            create_job(f"{s['title']} - {s['company'].title()} (real posting)", f.read_text(encoding="utf-8"), "seed", job_id=rid)
+            n += 1
+    tasks = labelling.build_tasks() if n or not db.q("SELECT 1 FROM label_tasks LIMIT 1") else None
+    return {"real_jobs": n, "label_tasks": tasks}

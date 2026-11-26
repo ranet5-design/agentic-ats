@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-11-27T01:26:01 by `python eval/run_eval.py` (seed 7, index v3).
+Generated 2026-11-27T02:16:27 by `python eval/run_eval.py` (seed 7, index v3).
 
 **Relevance labels:** SIMULATED annotators: grades from the generator's hidden candidate profiles + independent Gaussian noise (sd 0.05) per annotator. Replace with human labels via eval/make_label_sheet.py
 
@@ -25,6 +25,19 @@ Weight ablation (nDCG@10 of hybrid+rerank when one subscore is removed): {"witho
 
 ![ablation](ablation.png)
 
+## Real job postings (second query set)
+
+12 real public job postings, pool depth 10 -> 220 pairs; labels: SIMULATED (role mapping to the synthetic counterpart job) - human labelling in progress: A 0/220, B 0/220. Re-run when both are complete.; Cohen's kappa 0.6835.
+
+| Variant | nDCG@10 [95% CI] | MRR | P@10 | vs BM25 |
+|---|---|---|---|---|
+| bm25 | 0.544 [0.413, 0.668] | 0.781 | 0.600 | baseline |
+| dense | 0.692 [0.582, 0.788] | 0.958 | 0.742 | +27.2% (p=0.06309) |
+| hybrid | 0.617 [0.508, 0.715] | 0.854 | 0.667 | +13.3% (p=0.05489) |
+| hybrid+rerank | 0.838 [0.782, 0.895] | 1.000 | 0.792 | +54.0% (p=0.0006) |
+
+Sources: R01 coinbase - Senior Software Engineer, Backend (Consumer - Growth Foundations); R02 databricks - Senior Software Frontend Engineer – Dashboards; R03 cloudflare - Senior Machine Learning Engineer; R04 cloudflare - Data Scientist; R05 databricks - Sr. IT Site Reliability Software Engineer; R06 gomotive - Data Analyst II; R07 cloudflare - Senior Data Engineer, Cloudforce One; R08 airbnb - Senior Mobile Software Engineer, Quality Engineering; R09 robinhood - Senior Quality Engineer; R10 robinhood - Senior Offensive Security Engineer; R11 databricks - Sr. Product Manager, Databricks AI; R12 databricks - Senior Software Engineer - Fullstack
+
 ## Calibration
 
 {"a": 14.2689, "b": -6.8142, "dev_pairs": 600, "test_pairs": 1200, "test_ECE": 0.0644, "test_brier": 0.0693, "test_base_rate": 0.4467}
@@ -35,7 +48,7 @@ Field accuracy: {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0
 
 By format: {"pdf": {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0.25)": 1.0, "degree": 1.0, "grad_year": 1.0, "positions": 1.0, "sections(set)": 0.64, "sections(order)": 0.64, "n": 25}, "docx": {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0.25)": 1.0, "degree": 1.0, "grad_year": 1.0, "positions": 1.0, "sections(set)": 1.0, "sections(order)": 1.0, "n": 15}, "scan": {"name": 1.0, "email": 1.0, "phone": 1.0, "years_experience(+/-0.25)": 1.0, "degree": 1.0, "grad_year": 1.0, "positions": 1.0, "sections(set)": 1.0, "sections(order)": 1.0, "n": 10}}
 
-p95 parse time (ms) by format: {"pdf": 6.7, "docx": 128.2, "scan": 5911.8}
+p95 parse time (ms) by format: {"pdf": 13.7, "docx": 256.4, "scan": 9833.1}
 
 ## Q3 Fairness and safety
 
@@ -54,7 +67,7 @@ Blind invariance: {"pairs": 60, "max_score_delta": 0.0, "method": "swap the cand
 
 ## Q4 Latency and cost
 
-{"run_p50_ms": 219.5, "run_p95_ms": 748.8, "runs_measured": 36, "hybrid_query_p95_ms": 3.38, "cost_per_1000_rankings_usd": 0.0, "cost_per_1000_rankings_with_hosted_judge_usd": 1.88, "budget": "p95 <= 3,000 ms per ranking run and <= $5 per 1,000 rankings on the 300-resume demo corpus", "corpus_size": 300, "budget_met": true}
+{"run_p50_ms": 374.7, "run_p95_ms": 1572.4, "runs_measured": 36, "hybrid_query_p95_ms": 10.59, "cost_per_1000_rankings_usd": 0.0, "cost_per_1000_rankings_with_hosted_judge_usd": 1.88, "budget": "p95 <= 3,000 ms per ranking run and <= $5 per 1,000 rankings on the 300-resume demo corpus", "corpus_size": 300, "budget_met": true}
 
 ## Failure analysis
 

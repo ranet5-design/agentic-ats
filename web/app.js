@@ -457,18 +457,79 @@ async function renderEvaluation() {
       <div>Deletion test</div><div>${s.safety.deletion.passed ? "pass" : "FAIL"}</div><div>Blind invariance</div><div>${s.safety.blind_invariance.max_score_delta === 0 ? "pass (Δ=0)" : "Δ=" + s.safety.blind_invariance.max_score_delta}</div></div></div>
       <div class="panel"><h2>Latency and cost</h2><div class="kv"><div>p95 ranking run</div><div>${fmt(s.performance.run_p95_ms, 0)} ms</div><div>p95 single query (hybrid)</div><div>${fmt(s.performance.hybrid_query_p95_ms, 1)} ms</div>
       <div>Cost / 1,000 rankings</div><div>$${fmt(s.performance.cost_per_1000_rankings_usd, 2)}</div><div>Budget</div><div>${esc(s.performance.budget)}</div></div></div></div>
+    ${s.real_job_postings ? `<div class="panel"><h2 style="margin-top:0">Real public job postings (${s.real_job_postings.n_queries} queries)</h2>
+      <p class="small muted">${esc(s.real_job_postings.label_source)} · Cohen's κ ${fmt(s.real_job_postings.cohen_kappa, 3)} · pool depth ${s.real_job_postings.pool_depth}</p>
+      <table><thead><tr><th>Variant</th><th>nDCG@10 [95% CI]</th><th>MRR</th><th>P@10</th><th>vs BM25</th></tr></thead><tbody>
+      ${Object.entries(s.real_job_postings.variants).map(([k, x]) => `<tr><td><b>${esc(k)}</b></td><td class="mono">${fmt(x["nDCG@10"].mean)} <span class="muted">[${fmt(x["nDCG@10"].ci95[0])}, ${fmt(x["nDCG@10"].ci95[1])}]</span></td><td class="mono">${fmt(x.MRR.mean)}</td><td class="mono">${fmt(x["P@10"].mean)}</td><td class="mono">${x.vs_bm25 ? `${x.vs_bm25.rel_gain_pct > 0 ? "+" : ""}${fmt(x.vs_bm25.rel_gain_pct, 1)}% (p=${fmt(x.vs_bm25.p_value, 4)})` : "baseline"}</td></tr>`).join("")}
+      </tbody></table></div>` : ""}
     <p><a href="/eval-assets/report.md">Full evaluation report (markdown)</a></p>`;
+}
+
+/* ------------------------------------------------------------------ human relevance labelling */
+async function renderLabel() {
+  loading();
+  let d;
+  try { d = await api("/api/v1/labels/next"); }
+  catch (e) {
+    let p = null; try { p = await api("/api/v1/labels/progress"); } catch (_) { /* ignore */ }
+    main.innerHTML = `<h1>Relevance labelling</h1><div class="empty"><b>Only the two annotators can label</b>
+      Sign in as <span class="mono">rania@ats.local</span> (annotator A) or <span class="mono">sadia@ats.local</span> (annotator B).
+      ${p ? `<br><br>Progress: A ${p.A}/${p.total} · B ${p.B}/${p.total}` : ""}</div>`;
+    return;
+  }
+  const p = d.progress, mine = p[d.annotator];
+  const bar = `<div class="bar" style="height:10px;margin:6px 0 2px"><span style="width:${(100 * mine / Math.max(1, p.total)).toFixed(1)}%;background:var(--accent)"></span></div>
+    <div class="small muted">You (annotator ${d.annotator}): ${mine}/${p.total} labelled · other annotator: ${p[d.annotator === "A" ? "B" : "A"]}/${p.total}</div>`;
+  if (!d.task) {
+    main.innerHTML = `<h1>Relevance labelling</h1>${bar}<div class="empty"><b>All ${p.total} pairs labelled - thank you!</b>
+      ${p.complete ? "Both annotators are done. Run <span class='mono'>python eval/run_eval.py</span> to compute agreement and metrics from your labels." : "Waiting for the other annotator."}
+      <br><br><button id="undoBtn" class="secondary">Undo my last label</button></div>`;
+    $("#undoBtn").addEventListener("click", undoLabel);
+    return;
+  }
+  const t = d.task;
+  const grades = Object.entries(t.grades).sort((a, b) => b[0] - a[0]);
+  main.innerHTML = `<div class="row"><h1 style="margin-right:auto">Relevance labelling</h1>
+      <span class="small muted">Judge independently. Keys <span class="kbd">3</span> <span class="kbd">2</span> <span class="kbd">1</span> <span class="kbd">0</span> grade · <span class="kbd">u</span> undo</span></div>
+    ${bar}
+    <div class="grid" style="grid-template-columns:minmax(280px,1fr) minmax(320px,1.4fr);margin-top:12px">
+      <div class="panel"><h2 style="margin-top:0">${esc(t.job.title)}</h2>
+        <div class="small muted">Query ${esc(t.qid)} · ${t.job.min_years}+ years</div>
+        <h3>Must-haves (as extracted)</h3><div>${t.job.must.map((m) => `<span class="tag info">${esc(m)}</span>`).join("") || "<span class='muted'>none found</span>"}</div>
+        <h3>Nice-to-haves</h3><div>${t.job.nice.map((m) => `<span class="tag">${esc(m)}</span>`).join("") || "<span class='muted'>none</span>"}</div>
+        <details style="margin-top:10px"><summary>Full job description</summary><div class="doc" style="max-height:45vh">${esc(t.job.text)}</div></details>
+        <h3>How relevant is this resume to this job?</h3>
+        <div style="display:grid;gap:8px">${grades.map(([g, lab]) => `<button class="${g >= 2 ? "good" : g == 1 ? "secondary" : "danger"}" data-grade="${g}"><b>${g}</b> - ${esc(lab)}</button>`).join("")}</div>
+        <div class="row" style="margin-top:10px"><button id="undoBtn" class="ghost" style="color:var(--brand)">Undo last</button><span id="lblMsg" class="small" role="status"></span></div>
+      </div>
+      <div class="panel"><h2 style="margin-top:0">Resume (blinded)</h2>
+        <p class="small muted">Name, contact details and protected attributes are hidden so the judgement depends only on the evidence.</p>
+        <div class="doc" style="max-height:70vh" tabindex="0">${esc(t.resume)}</div></div>
+    </div>`;
+  const send = async (g) => {
+    main.querySelectorAll("[data-grade]").forEach((b) => (b.disabled = true));
+    try { await api("/api/v1/labels", { method: "POST", json: { qid: t.qid, candidate_id: t.candidate_id, grade: +g } }); announce(`Saved grade ${g}`); renderLabel(); }
+    catch (e) { $("#lblMsg").textContent = e.message; main.querySelectorAll("[data-grade]").forEach((b) => (b.disabled = false)); }
+  };
+  main.querySelectorAll("[data-grade]").forEach((b) => b.addEventListener("click", () => send(b.dataset.grade)));
+  $("#undoBtn").addEventListener("click", undoLabel);
+  S.labelKeys = (e) => { if (/^[0-3]$/.test(e.key)) send(e.key); if (e.key === "u") undoLabel(); };
+}
+async function undoLabel() {
+  try { const r = await api("/api/v1/labels/undo", { method: "POST" }); announce(r.undone ? "Last label undone" : "Nothing to undo"); renderLabel(); }
+  catch (e) { banner(e.message); }
 }
 
 /* ------------------------------------------------------------------ router */
 const routes = { jobs: renderJobs, candidates: () => renderCandidates(), approvals: renderApprovals, audit: renderAudit,
-  models: renderModels, evaluation: renderEvaluation };
+  models: renderModels, evaluation: renderEvaluation, label: renderLabel };
 function route() {
   closeDrawerSilent();
   if (!S.token) return renderLogin();
   $("#nav").hidden = false; $("#userBox").hidden = false;
   $("#userName").textContent = S.user.name; $("#userRole").textContent = S.user.role.replace("_", " ");
   const [, name, arg] = (location.hash || "#/jobs").split("/");
+  S.labelKeys = null;
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.dataset.route === name));
   if (name === "run") renderRun(arg);
   else if (name === "trace") renderTrace(arg);
@@ -490,6 +551,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("#drawer").hidden) { closeDrawer(); return; }
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if (typing) return;
+  if (S.labelKeys && !e.ctrlKey && !e.altKey && !e.metaKey) { S.labelKeys(e); return; }
   if (e.key === "/" && $("#cq")) { e.preventDefault(); $("#cq").focus(); }
   if (!$("#shortlist") || !$("#drawer").hidden) return;
   if (e.key === "j" || e.key === "ArrowDown") { e.preventDefault(); selectRow(S.sel + 1); }

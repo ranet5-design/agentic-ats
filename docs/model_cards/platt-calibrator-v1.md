@@ -22,4 +22,4 @@ Held-out jobs J05–J12 (1200 pairs): ECE 0.0644, Brier 0.0693 (base rate 0.4467
 ## Known limits
 Calibrated to the label distribution of this corpus; must be refitted when the corpus, the jobs or the labels change.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

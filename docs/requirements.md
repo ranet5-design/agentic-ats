@@ -32,7 +32,7 @@ interview scheduling, multi-tenant organisations, payroll/HR onboarding, non-Eng
 - no adverse action without a signed human approval;
 - erasure demonstrably removes a candidate everywhere.
 
-## Functional requirements (20)
+## Functional requirements (21)
 
 | ID | Requirement | Verified by |
 |---|---|---|
@@ -56,6 +56,7 @@ interview scheduling, multi-tenant organisations, payroll/HR onboarding, non-Eng
 | FR-18 | Reject/offer/advance require approval by a different authenticated hiring manager, signed; the system never takes an adverse action itself | `test_FR18_consequential_actions_need_another_humans_signed_approval`, `test_FR18b_system_never_rejects_automatically` |
 | FR-19 | Right to erasure: file, parsed data, index entries and stored run copies removed; PII-free tombstone kept; retention purge erases uploads older than the retention window | `test_FR19_erasure_removes_data_index_and_run_copies`, `test_FR19c_retention_purge_erases_expired_uploads_only`, eval deletion test |
 | FR-20 | Append-only, hash-chained audit log with tamper verification | `test_FR20_audit_chain_detects_tampering` |
+| FR-21 | Two annotators label pooled (job, resume) pairs independently in the app, blind to system scores, each in their own random order; labels feed the evaluation | `test_FR21_human_relevance_labelling_two_blind_annotators` |
 
 ## Non-functional requirements (10)
 
@@ -76,4 +77,4 @@ Usability and accessibility (rubric criterion 7) are checked manually against th
 `docs/architecture.md` §UI: skip link, keyboard shortcuts, focus trap in the drawer, ARIA live
 regions, and empty/error states on every screen.
 
-Run all tests with `python -m pytest -q tests` (35 tests).
+Run all tests with `python -m pytest -q tests` (36 tests).

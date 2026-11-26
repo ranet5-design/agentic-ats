@@ -23,6 +23,7 @@ import shutil
 import sys
 import time
 import warnings
+import zlib
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -213,6 +214,70 @@ def parsing_eval():
             "documents_with_any_error": len(errs), "rows": rows}
 
 
+# ----------------------------------------------------------------------------- real job postings
+def real_eval(idx, latent):
+    """Second query set: 12 real public job postings (data/fetch_real_jobs.py), pool depth 10 over the 4 variants,
+    labelled by the two team annotators in the app. Until both have finished, simulated labels (role mapping to the
+    synthetic counterpart job) are used and the output says so."""
+    from app import labelling
+    jobs = labelling.real_jobs()
+    if not jobs:
+        return None
+    src = json.loads((ROOT / "data/jobs_real/sources.json").read_text())
+    runs = {}
+    for j in jobs:
+        rv, _ = labelling.variant_rankings(idx, j["text"], db.loads(j["spec_json"]))
+        runs[f"{j['id']}-real"] = {v: [c for c in lst if c in latent] for v, lst in rv.items()}
+    pool = sorted({(q, c) for q, vr in runs.items() for v in VARIANTS for c in vr[v][:labelling.POOL_DEPTH]})
+    prog = labelling.progress()
+    if prog["complete"]:
+        labelling.export_tsv()
+        A = {(r["qid"], r["candidate_id"]): r["grade"] for r in db.q("SELECT * FROM relevance_labels WHERE annotator='A'")}
+        B = {(r["qid"], r["candidate_id"]): r["grade"] for r in db.q("SELECT * FROM relevance_labels WHERE annotator='B'")}
+        source = "HUMAN: two team members labelled every pooled pair independently in the app (annotators A and B)"
+        human = True
+    else:
+        cp = {f"{r}-real": s["synthetic_counterpart"] for r, s in src.items()}
+        lat = {c: {"relevance": {q: latent[c]["relevance"][cp[q]] for q in cp}} for c in latent}
+        A = {k: grade(lat[k[1]]["relevance"][k[0]] + random.Random(zlib.crc32(('%s|%s' % k).encode()) + 101).gauss(0, .05)) for k in pool}
+        B = {k: grade(lat[k[1]]["relevance"][k[0]] + random.Random(zlib.crc32(('%s|%s' % k).encode()) + 202).gauss(0, .05)) for k in pool}
+        source = (f"SIMULATED (role mapping to the synthetic counterpart job) - human labelling in progress: "
+                  f"A {prog['A']}/{prog['total']}, B {prog['B']}/{prog['total']}. Re-run when both are complete.")
+        human = False
+    pool = [k for k in pool if k in A and k in B]
+    kappa, n = cohen_kappa(A, B) if pool else (float("nan"), 0)
+    wk, _ = cohen_kappa(A, B, "linear") if pool else (float("nan"), 0)
+    qrels = defaultdict(dict)
+    disagree = 0
+    for k in pool:
+        a, b = A[k], B[k]
+        disagree += abs(a - b) > 1
+        qrels[k[0]][k[1]] = (a + b) // 2
+    per = {v: defaultdict(list) for v in VARIANTS}
+    for q in runs:
+        for v in VARIANTS:
+            for m, x in metrics(runs[q][v], qrels[q]).items():
+                if m != "Recall@50":  # pool depth 10: Recall@50 is not identifiable
+                    per[v][m].append(x)
+    out = {"label_source": source, "human_labels": human, "n_queries": len(runs), "pool_depth": labelling.POOL_DEPTH,
+           "pooled_pairs": len(pool), "cohen_kappa": round(kappa, 4), "weighted_kappa_linear": round(wk, 4),
+           "pairs_differing_by_more_than_1": disagree,
+           "sources": [{"id": r, "company": s["company"], "title": s["title"], "url": s["url"]} for r, s in src.items()],
+           "variants": {}}
+    base = per["bm25"]["nDCG@10"]
+    for v in VARIANTS:
+        d = {m: {"mean": round(float(np.mean(x)), 4), "ci95": [round(c, 4) for c in boot_ci(x)]} for m, x in per[v].items()}
+        if v != "bm25":
+            x = per[v]["nDCG@10"]
+            diff = np.asarray(x) - np.asarray(base)
+            d["vs_bm25"] = {"rel_gain_pct": round(100 * float(diff.mean()) / max(1e-9, float(np.mean(base))), 2),
+                            "p_value": round(paired_perm(x, base), 5),
+                            "wins_ties_losses": [int((diff > 1e-9).sum()), int((abs(diff) <= 1e-9).sum()), int((diff < -1e-9).sum())]}
+        out["variants"][v] = d
+    out["per_query_nDCG@10"] = {q: {v: round(metrics(runs[q][v], qrels[q])["nDCG@10"], 4) for v in VARIANTS} for q in runs}
+    return out
+
+
 # ----------------------------------------------------------------------------- main
 def main():
     t_start = time.time()
@@ -231,6 +296,8 @@ def main():
     runs, rr_scores = {}, {}
     for q in queries:
         runs[q["qid"]], rr_scores[q["qid"]] = run_variants(idx, q)
+        # evaluate on the seeded corpus only (resumes uploaded later have no relevance profile)
+        runs[q["qid"]] = {v: [c for c in lst if c in latent] for v, lst in runs[q["qid"]].items()}
 
     # ---------------- pooling + two annotators
     pool = sorted({(qid, c) for qid, vr in runs.items() for v in VARIANTS for c in vr[v][:POOL_DEPTH]})
@@ -319,6 +386,9 @@ def main():
             vals.append(metrics(r, qrels[q["qid"]])["nDCG@10"])
         weight_ablation["all (documented weights)" if drop is None else f"without {drop}"] = round(float(np.mean(vals)), 4)
     print("variants:", {v: variants[v]["nDCG@10"]["mean"] for v in VARIANTS})
+    real = real_eval(idx, latent)
+    if real:
+        print("real postings:", {v: real["variants"][v]["nDCG@10"]["mean"] for v in VARIANTS}, "|", real["label_source"][:60])
 
     # ---------------- calibration (fit on dev jobs, report on test jobs)
     def pairs(job_filter):
@@ -526,7 +596,7 @@ def main():
                              "stage_deltas": stage, "weight_ablation_nDCG@10": weight_ablation,
                              "pass_line_10pct_significant": bool(variants["hybrid+rerank"]["vs_bm25"]["rel_gain_pct"] >= 10
                                                                  and variants["hybrid+rerank"]["vs_bm25"]["p_value"] < 0.05)},
-               "calibration": calibration, "parsing": parsing, "fairness": fairness,
+               "real_job_postings": real, "calibration": calibration, "parsing": parsing, "fairness": fairness,
                "safety": {"injection": inj, "deletion": deletion, "blind_invariance": blind},
                "performance": perf,
                "failure_analysis": {"cases": fails, "worst_queries_rerank": worst, "queries_where_rerank_lost_to_bm25": losses,
@@ -592,6 +662,15 @@ def write_report(s):
           "Weight ablation (nDCG@10 of hybrid+rerank when one subscore is removed): "
           + json.dumps(s["retrieval"]["weight_ablation_nDCG@10"]) + "\n",
           "![ablation](ablation.png)\n",
+          "## Real job postings (second query set)\n",
+          (lambda r: ("No real postings loaded." if not r else
+            f"{r['n_queries']} real public job postings, pool depth {r['pool_depth']} -> {r['pooled_pairs']} pairs; labels: "
+            f"{r['label_source']}; Cohen's kappa {r['cohen_kappa']}.\n\n| Variant | nDCG@10 [95% CI] | MRR | P@10 | vs BM25 |\n|---|---|---|---|---|\n" +
+            "\n".join(f"| {v} | {d['nDCG@10']['mean']:.3f} [{d['nDCG@10']['ci95'][0]:.3f}, {d['nDCG@10']['ci95'][1]:.3f}] | "
+                      f"{d['MRR']['mean']:.3f} | {d['P@10']['mean']:.3f} | "
+                      + (f"{d['vs_bm25']['rel_gain_pct']:+.1f}% (p={d['vs_bm25']['p_value']})" if 'vs_bm25' in d else "baseline") + " |"
+                      for v, d in r["variants"].items()) + "\n\nSources: " +
+            "; ".join(f"{x['id']} {x['company']} - {x['title']}" for x in r["sources"]) + "\n"))(s.get("real_job_postings")),
           "## Calibration\n", json.dumps(s["calibration"]) + "\n",
           "## Parsing (golden set)\n", "Field accuracy: " + json.dumps(s["parsing"]["field_accuracy"]) + "\n",
           "By format: " + json.dumps(s["parsing"]["by_format"]) + "\n",

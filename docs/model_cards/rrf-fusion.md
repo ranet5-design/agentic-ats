@@ -22,4 +22,4 @@ Hybrid: nDCG@10 0.777 (95% CI 0.729–0.821), Recall@50 0.972, MRR 1.000.
 ## Known limits
 Ignores score magnitudes by design; equal weights for both lists.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

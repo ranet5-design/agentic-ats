@@ -22,4 +22,4 @@ Agrees with the cross-scorer by construction; exists so the explanation contract
 ## Known limits
 Not an independent opinion.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

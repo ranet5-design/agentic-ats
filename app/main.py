@@ -403,6 +403,53 @@ def review_decision(did: str, body: ReviewIn, u=Depends(APPROVER)):
     return {"id": did, "status": status, "signature": sig, "signed_by": u["email"]}
 
 
+# --------------------------------------------------------------------------- human relevance labelling
+class LabelIn(BaseModel):
+    qid: str
+    candidate_id: str
+    grade: int = Field(..., ge=0, le=3)
+
+
+def _annotator(u):
+    from .labelling import ANNOTATORS
+    who = ANNOTATORS.get(u["email"])
+    if not who:
+        raise HTTPException(403, "only the two registered annotators can label relevance")
+    return who
+
+
+@app.get("/api/v1/labels/progress", tags=["evaluation"])
+def label_progress(u=Depends(ANY)):
+    from . import labelling
+    return labelling.progress()
+
+
+@app.get("/api/v1/labels/next", tags=["evaluation"])
+def label_next(u=Depends(ANY)):
+    """Next unlabelled (job, resume) pair for this annotator, in their own random order, without system scores."""
+    from . import labelling
+    who = _annotator(u)
+    return {"annotator": who, "task": labelling.next_task(who), "progress": labelling.progress()}
+
+
+@app.post("/api/v1/labels", tags=["evaluation"])
+def label_save(body: LabelIn, u=Depends(ANY)):
+    from . import labelling
+    who = _annotator(u)
+    try:
+        labelling.save(who, body.qid, body.candidate_id, body.grade)
+    except (KeyError, ValueError) as e:
+        raise HTTPException(400, str(e))
+    audit.log(u["email"], "label.save", f"{body.qid}/{body.candidate_id}", {"grade": body.grade})
+    return labelling.progress()
+
+
+@app.post("/api/v1/labels/undo", tags=["evaluation"])
+def label_undo(u=Depends(ANY)):
+    from . import labelling
+    return {"undone": labelling.undo_last(_annotator(u)), "progress": labelling.progress()}
+
+
 # --------------------------------------------------------------------------- audit / admin
 @app.get("/api/v1/audit", tags=["audit"])
 def audit_log(limit: int = Query(200, le=1000), action: Optional[str] = None, u=Depends(APPROVER)):

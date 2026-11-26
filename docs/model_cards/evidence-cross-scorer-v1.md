@@ -22,4 +22,4 @@ Hybrid+rerank: nDCG@10 0.928 (95% CI 0.898–0.951), +20.9% vs BM25 (paired rand
 ## Known limits
 Depends on the skill ontology and the job extractor (a wrong must-have propagates); title_fit uses literal role words; the simulated labels share structure with these features, so the measured gain is likely an upper bound until human labels are used.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

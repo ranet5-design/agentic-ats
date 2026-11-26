@@ -22,4 +22,4 @@ Skill extraction on the golden set: precision 0.946, recall 0.984, F1 0.965. Ext
 ## Known limits
 Coverage is the ontology: an unlisted skill or an unusual phrasing is invisible to the reranker (see failure analysis); English only; does not infer proficiency level.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

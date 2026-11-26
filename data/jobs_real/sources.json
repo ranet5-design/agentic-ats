@@ -1,0 +1,122 @@
+{
+  "R01": {
+    "id": "R01",
+    "role": "backend",
+    "synthetic_counterpart": "J01",
+    "company": "coinbase",
+    "title": "Senior Software Engineer, Backend (Consumer - Growth Foundations)",
+    "greenhouse_id": 8092651,
+    "url": "https://www.coinbase.com/careers/positions/8092651?gh_jid=8092651",
+    "fetched": "2026-11-27"
+  },
+  "R02": {
+    "id": "R02",
+    "role": "frontend",
+    "synthetic_counterpart": "J02",
+    "company": "databricks",
+    "title": "Senior Software Frontend Engineer \u2013 Dashboards",
+    "greenhouse_id": 8230883002,
+    "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8230883002",
+    "fetched": "2026-11-27"
+  },
+  "R03": {
+    "id": "R03",
+    "role": "ml_engineer",
+    "synthetic_counterpart": "J03",
+    "company": "cloudflare",
+    "title": "Senior Machine Learning Engineer",
+    "greenhouse_id": 8042034,
+    "url": "https://boards.greenhouse.io/cloudflare/jobs/8042034?gh_jid=8042034",
+    "fetched": "2026-11-27"
+  },
+  "R04": {
+    "id": "R04",
+    "role": "data_scientist",
+    "synthetic_counterpart": "J04",
+    "company": "cloudflare",
+    "title": "Data Scientist",
+    "greenhouse_id": 8275927,
+    "url": "https://boards.greenhouse.io/cloudflare/jobs/8275927?gh_jid=8275927",
+    "fetched": "2026-11-27"
+  },
+  "R05": {
+    "id": "R05",
+    "role": "devops",
+    "synthetic_counterpart": "J05",
+    "company": "databricks",
+    "title": "Sr. IT Site Reliability Software Engineer",
+    "greenhouse_id": 8493168002,
+    "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8493168002",
+    "fetched": "2026-11-27"
+  },
+  "R06": {
+    "id": "R06",
+    "role": "data_analyst",
+    "synthetic_counterpart": "J06",
+    "company": "gomotive",
+    "title": "Data Analyst II",
+    "greenhouse_id": 8858120002,
+    "url": "https://job-boards.greenhouse.io/gomotive/jobs/8858120002",
+    "fetched": "2026-11-27"
+  },
+  "R07": {
+    "id": "R07",
+    "role": "data_engineer",
+    "synthetic_counterpart": "J07",
+    "company": "cloudflare",
+    "title": "Senior Data Engineer, Cloudforce One",
+    "greenhouse_id": 8395358,
+    "url": "https://boards.greenhouse.io/cloudflare/jobs/8395358?gh_jid=8395358",
+    "fetched": "2026-11-27"
+  },
+  "R08": {
+    "id": "R08",
+    "role": "mobile",
+    "synthetic_counterpart": "J08",
+    "company": "airbnb",
+    "title": "Senior Mobile Software Engineer, Quality Engineering",
+    "greenhouse_id": 7453190,
+    "url": "https://careers.airbnb.com/positions/7453190?gh_jid=7453190",
+    "fetched": "2026-11-27"
+  },
+  "R09": {
+    "id": "R09",
+    "role": "qa",
+    "synthetic_counterpart": "J09",
+    "company": "robinhood",
+    "title": "Senior Quality Engineer",
+    "greenhouse_id": 8329677,
+    "url": "https://boards.greenhouse.io/robinhood/jobs/8329677?t=gh_src=&gh_jid=8329677",
+    "fetched": "2026-11-27"
+  },
+  "R10": {
+    "id": "R10",
+    "role": "security",
+    "synthetic_counterpart": "J10",
+    "company": "robinhood",
+    "title": "Senior Offensive Security Engineer",
+    "greenhouse_id": 8202858,
+    "url": "https://boards.greenhouse.io/robinhood/jobs/8202858?t=gh_src=&gh_jid=8202858",
+    "fetched": "2026-11-27"
+  },
+  "R11": {
+    "id": "R11",
+    "role": "product_manager",
+    "synthetic_counterpart": "J11",
+    "company": "databricks",
+    "title": "Sr. Product Manager, Databricks AI",
+    "greenhouse_id": 8136204002,
+    "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8136204002",
+    "fetched": "2026-11-27"
+  },
+  "R12": {
+    "id": "R12",
+    "role": "fullstack",
+    "synthetic_counterpart": "J12",
+    "company": "databricks",
+    "title": "Senior Software Engineer - Fullstack",
+    "greenhouse_id": 8029679002,
+    "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8029679002",
+    "fetched": "2026-11-27"
+  }
+}

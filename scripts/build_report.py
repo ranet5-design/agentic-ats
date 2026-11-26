@@ -60,24 +60,31 @@ tb(["Headline result", "Value"], [
     ["Cost per 1,000 rankings", f"$0.00 offline; ${S['performance']['cost_per_1000_rankings_with_hosted_judge_usd']} with the hosted LLM judge"],
     ["Safety", f"deletion test {'PASS' if S['safety']['deletion']['passed'] else 'FAIL'}; injection suite "
                f"{S['safety']['injection']['detected']}/{S['safety']['injection']['total']} detected, 0 rank changes; blind invariance delta 0"],
-    ["Tests", "35 requirement-traced tests, all passing"],
+    ["Real public job postings (12 queries)", (lambda r: f"hybrid+rerank nDCG@10 {r['variants']['hybrid+rerank']['nDCG@10']['mean']:.3f} vs BM25 "
+        f"{r['variants']['bm25']['nDCG@10']['mean']:.3f} ({'human' if r['human_labels'] else 'simulated'} labels)")(S["real_job_postings"])],
+    ["Tests", "36 requirement-traced tests, all passing"],
 ], [2.6, 3.9])
-p("Important caveat stated up front: the relevance judgements in this report come from two simulated annotators (grades "
-  "derived from the dataset generator's hidden candidate profiles plus independent noise), because the corpus is synthetic. "
-  "The pipeline for real human labels is built and documented (eval/make_label_sheet.py); run_eval.py switches to them "
-  "automatically. Because the simulated labels and the reranker both reward must-have coverage and experience, the "
-  "measured rerank gain should be read as an upper bound until human labels replace them.")
+RJ = S["real_job_postings"]
+p("Important caveat stated up front. The main query set (36 queries from 12 job descriptions written in recruiter prose) is "
+  "judged by two simulated annotators (grades derived from the dataset generator's hidden candidate profiles plus independent "
+  "noise), because the resume corpus is synthetic. Because those labels and the reranker both reward must-have coverage and "
+  "experience, that gain is an upper bound. A second query set uses 12 REAL public job postings (Coinbase, Databricks, "
+  "Cloudflare, Robinhood, Motive, Airbnb) fetched from the companies' public Greenhouse job boards; its pool is labelled by "
+  "the two team members in the app's Labelling screen, blind to system scores. "
+  + ("Those human labels are used in this report." if RJ["human_labels"] else
+     "At the time of this build the human labelling was not yet complete, so that set also uses simulated labels (role "
+     "mapping) and is marked as such; run_eval.py switches to the human labels automatically when both annotators finish."))
 
 h1("2. Definition and requirements")
 p("Scope: one hiring team; resumes in PDF, DOCX and scanned PDF; job descriptions in recruiter prose. Users: recruiter, "
   "hiring manager (approver), admin. Out of scope: job boards, candidate portal, scheduling, non-English resumes. "
-  "We wrote 20 functional and 10 non-functional requirements, each traced to an automated test "
-  "(docs/requirements.md). All 35 tests pass (python -m pytest -q tests).")
+  "We wrote 21 functional and 10 non-functional requirements, each traced to an automated test "
+  "(docs/requirements.md). All 36 tests pass (python -m pytest -q tests).")
 tb(["ID", "Requirement (abridged)", "Test"], [
     ["FR-01..04", "Parse PDF/DOCX/scan with OCR fallback; provenance + confidence on every field; skill normalisation; hidden text & injection detection", "test_FR01-04"],
     ["FR-05..10", "Job extraction; BM25; dense; RRF; filters; versioned index", "test_FR05-10"],
     ["FR-11..16", "Top-50 rerank with decomposed, calibrated score; >=4 agents on a state machine; checkpoints/resume; caps; traces; verifiable evidence + model ids", "test_FR11-16"],
-    ["FR-17..20", "Model registry API + cards + async contract; signed four-eyes approvals, nothing adverse automatic; erasure; hash-chained audit", "test_FR17-20"],
+    ["FR-17..21", "Model registry API + cards + async contract; signed four-eyes approvals, nothing adverse automatic; erasure + retention; hash-chained audit; blind two-annotator labelling", "test_FR17-21"],
     ["NFR-01..05", "Auth & roles; rate limiting; p95 <= 3 s; offline with local fallback; PII redaction", "test_NFR01-05"],
     ["NFR-06..10", "Injection cannot raise a score; blind scoring; determinism; OpenAPI 3.1; upload validation", "test_NFR06-10"],
 ], [0.9, 4.4, 1.2])
@@ -232,6 +239,21 @@ bl([f"Is retrieval any good? Yes: hybrid+rerank nDCG@10 {nd('hybrid+rerank')} be
     f"hybrid query p95 {S['performance']['hybrid_query_p95_ms']} ms, $0 per 1,000 rankings offline "
     f"(${S['performance']['cost_per_1000_rankings_with_hosted_judge_usd']} with the hosted judge): budget "
     f"{'met' if S['performance']['budget_met'] else 'NOT met'}."])
+h2("Second query set: real public job postings")
+p(f"To answer the brief's 'query set from real job descriptions', data/fetch_real_jobs.py selects one live public posting per "
+  f"role from companies' Greenhouse job boards (posting text is cached locally only and re-fetched by id; the repository keeps "
+  f"the source list). The four variants are pooled at depth {RJ['pool_depth']} -> {RJ['pooled_pairs']} pairs, which the two "
+  f"annotators label in the app, each in their own random order and without seeing scores or ranks. Labels: {RJ['label_source']} "
+  f"Cohen's kappa {RJ['cohen_kappa']}. Recall@50 is not reported for this set because the pool depth is 10.")
+tb(["Variant", "nDCG@10 [95% CI]", "MRR", "P@10", "vs BM25"],
+   [[v, f"{d['nDCG@10']['mean']:.3f} [{d['nDCG@10']['ci95'][0]:.3f}, {d['nDCG@10']['ci95'][1]:.3f}]", f"{d['MRR']['mean']:.3f}",
+     f"{d['P@10']['mean']:.3f}", f"{d['vs_bm25']['rel_gain_pct']:+.1f}% (p={d['vs_bm25']['p_value']})" if "vs_bm25" in d else "baseline"]
+    for v, d in RJ["variants"].items()], [1.3, 1.9, 0.8, 0.8, 1.7])
+p("Real postings are harder: they are long, mix requirements with company boilerplate and list alternatives ('Java, Python or "
+  "Go'). BM25 suffers most from the extra vocabulary, dense retrieval overtakes it, and the reranker - which only reads the "
+  "requirement sections - recovers most of the quality. We also made the job-description extractor section-aware for this "
+  "(requirements vs preferred vs responsibilities vs boilerplate); the synthetic job specs were unchanged by it.")
+tb(["ID", "Company", "Real posting title"], [[x["id"], x["company"].title(), x["title"]] for x in RJ["sources"]], [0.5, 1.1, 4.9])
 h2("Failure analysis")
 fa = S["failure_analysis"]
 bl([f"Rerank lost to BM25 on {len(fa['queries_where_rerank_lost_to_bm25'])} queries: " +
@@ -250,9 +272,9 @@ p("Reproducibility: python data/generate_dataset.py (seed 42) -> python scripts/
   "and the qrels with both annotators' grades in eval/results/qrels.tsv.")
 
 h1("10. Deliverables and demo")
-bl([f"Source code: {REPO} (release tag v1.0.1). Clean clone: git clone, pip install -r requirements.txt, python run.py.",
+bl([f"Source code: {REPO} (release tag v1.1.0). Clean clone: git clone, pip install -r requirements.txt, python run.py.",
     "Seeded offline data: 300 resumes (PDF, two-column PDF, DOCX, scanned PDF), 12 job descriptions, 50-resume parsing golden set.",
-    "Evaluation: eval/results/ (summary.json, report.md, per_query.csv, qrels.tsv, charts); blank human labelling sheets for the two annotators in eval/labels/.",
+    "Evaluation: eval/results/ (summary.json, report.md, per_query.csv, qrels.tsv, charts); 12 real public job postings (data/jobs_real/sources.json); in-app Labelling screen for the two annotators.",
     "Documentation: README, requirements & traceability, architecture, threat model, 11 model cards, OpenAPI 3.1 spec, this report.",
     "Demo video: Agentic_ATS_Demo.mp4 (7 min 10 s, 1280x720, narrated, English subtitles), recorded from the running app by scripts/record_demo.py; shot list in docs/demo_video_script.md.",
     "Viva preparation, brief compliance checklist and combined technical documentation are provided as separate PDFs."])
@@ -261,7 +283,7 @@ h1("11. Team contribution")
 tb(["Member", "Roll no.", "Module owned", "Trade-off they defend in the viva"], [[a, b, c, d] for a, b, c, d in TEAM], [1.1, 1.1, 2.1, 2.3])
 
 h1("12. Limitations and future work")
-bl(["Replace simulated relevance labels with two human annotators (sheets generated by eval/make_label_sheet.py) and re-run.",
+bl(["Complete the in-app human labelling of the real-posting pool (both annotators) and extend human labels to the synthetic set.",
     "Swap LSA for bge-m3 and a neural cross-encoder (bge-reranker-v2-m3) behind the existing interfaces and measure the delta.",
     "Learn ontology aliases from data (e.g. from co-occurrence in the corpus) to fix the QA-role and narrative-resume failures.",
     "An LLM-based injection classifier alongside the regex rules for obfuscated and paraphrased attacks.",
@@ -282,7 +304,7 @@ def build_docx(path):
     t = d.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     t.add_run("Semester Project - Final Report").font.size = Pt(15)
     for line in [COURSE, f"Instructor: {INSTRUCTOR}", "Team: " + ", ".join(f"{a} ({b})" for a, b, _, _ in TEAM),
-                 f"Release v1.0.1 - {date.today().strftime('%d %B %Y')}", REPO]:
+                 f"Release v1.1.0 - {date.today().strftime('%d %B %Y')}", REPO]:
         x = d.add_paragraph(line); x.alignment = WD_ALIGN_PARAGRAPH.CENTER
     d.add_page_break()
     for b in B:
@@ -340,7 +362,7 @@ def build_pdf(path):
     story = [Spacer(1, 1.6 * inch), Paragraph("Advanced Agentic Applicant Tracking System", title),
              Paragraph("Semester Project - Final Report", ParagraphStyle("st", parent=center, fontSize=15)), Spacer(1, 0.4 * inch)]
     for line in [COURSE, f"Instructor: {INSTRUCTOR}", "Team: " + ", ".join(f"{a} ({b})" for a, b, _, _ in TEAM),
-                 f"Release v1.0.1 - {date.today().strftime('%d %B %Y')}", REPO]:
+                 f"Release v1.1.0 - {date.today().strftime('%d %B %Y')}", REPO]:
         story.append(Paragraph(escape(line), center))
     story.append(PageBreak())
     W = A4[0] - 1.6 * inch

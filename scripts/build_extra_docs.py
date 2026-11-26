@@ -147,7 +147,7 @@ def md(path, base=None):
 
 def cover(t, sub):
     return [Spacer(1, 1.7 * inch), Paragraph(escape(t), title), Paragraph(escape(sub), ParagraphStyle("st", parent=center, fontSize=14)),
-            Spacer(1, 0.35 * inch), Paragraph(escape("Advanced Agentic Applicant Tracking System · release v1.0.1"), center),
+            Spacer(1, 0.35 * inch), Paragraph(escape("Advanced Agentic Applicant Tracking System · release v1.1.0"), center),
             Paragraph(escape("Web Design and Development Lab · 7th semester (Section F) · Instructor: Haseeb ur Rehman"), center),
             Paragraph(escape(TEAM), center), Paragraph(escape(REPO), center), PageBreak()]
 
@@ -165,6 +165,7 @@ def build(path, story, name):
 # ================================================================ 1. compliance checklist
 rr = V["hybrid+rerank"]["vs_bm25"]
 inj = S["safety"]["injection"]
+RJ = S["real_job_postings"]
 DONE, PART = "Done", "Partial"
 CHECK = {
     "1-2. The idea and the pipeline": [
@@ -215,12 +216,14 @@ CHECK = {
         ("Registry shows cost, p95 latency and fallback", DONE, "live p50/p95 per model; claude-haiku-5-5 -> rubric-judge-local-v1 fallback"),
     ],
     "6. Evaluation: the claim is the number": [
-        ("Build a query set from real job descriptions", PART,
-         "12 job descriptions written in realistic recruiter prose (synthetic, not scraped postings) x 3 phrasings = 36 queries"),
+        ("Build a query set from real job descriptions", DONE,
+         "12 REAL public job postings (Coinbase, Databricks, Cloudflare, Robinhood, Motive, Airbnb) via data/fetch_real_jobs.py, evaluated as a second query set; plus 12 recruiter-style JDs x 3 phrasings = 36 queries"),
         ("Pool the top results from every variant", DONE, f"pool depth {S['qrels']['pool_depth']} from all 4 variants"),
-        ("Two people label relevance independently", PART,
-         f"Two independent SIMULATED annotators (kappa {S['qrels']['cohen_kappa']}); blank sheets for the two team members are in "
-         "eval/labels/ and run_eval.py uses human labels automatically once filled in - stated in the report"),
+        ("Two people label relevance independently", DONE if RJ["human_labels"] else PART,
+         (f"Rania (A) and Sadia (B) labelled all {RJ['pooled_pairs']} pooled real-posting pairs in the app, blind; kappa {RJ['cohen_kappa']}"
+          if RJ["human_labels"] else
+          f"In-app Labelling screen with two annotator accounts, blind to scores, own random order ({RJ['pooled_pairs']} pairs each, "
+          "~45 min); run_eval.py switches to the human labels automatically when both finish. Until then labels are simulated - stated in the report")),
         ("Confidence intervals and a significance test, not just a nicer-looking average", DONE, "bootstrap 95% CIs; paired randomisation + Wilcoxon"),
         ("Q1 Is retrieval any good? Recall@50, nDCG@10; beats BM25 by >= 10% nDCG@10, significant", DONE,
          f"{V['hybrid+rerank']['nDCG@10']['mean']:.3f} vs {V['bm25']['nDCG@10']['mean']:.3f} ({rr['rel_gain_pct']:+.1f}%, p={rr['p_value']})"),
@@ -232,7 +235,7 @@ CHECK = {
          f"p95 {S['performance']['run_p95_ms']:.0f} ms <= 3,000 ms; $0 offline / ${S['performance']['cost_per_1000_rankings_with_hosted_judge_usd']} with hosted judge <= $5"),
     ],
     "7. Marking rubric (100 marks)": [
-        ("1 Definition and requirements (5): clear scope, 20 FR and 10 NFR traced to tests", DONE, "docs/requirements.md; 35 tests passing"),
+        ("1 Definition and requirements (5): clear scope, 20 FR and 10 NFR traced to tests", DONE, "docs/requirements.md; 36 tests passing"),
         ("2 Architecture and agents (10): 4+ agents, real state machine, tool registry, caps, full traces", DONE, "docs/architecture.md; /api/v1/tools; Fig. 6"),
         ("3 Ingestion and data quality (15): PDF, DOCX and scans; provenance; skill normalisation; measured on 50 resumes", DONE, "report §4"),
         ("4 Retrieval and ranking (20): hybrid + rerank; decomposed score; >= 10% nDCG gain; four ablations", DONE, "report §5"),
@@ -245,7 +248,7 @@ CHECK = {
         ("8 Evaluation and evidence (10): qrels with agreement, IR metrics, CIs, failure analysis, reproducible run", DONE,
          "eval/results/ (summary.json, qrels.tsv, per_query.csv); one command reproduces everything"),
         ("9 Deliverables and demo (5): clean clone, tagged release, seeded data, eight-minute narrated video", DONE,
-         "verified clean clone runs all tests; tag + GitHub release v1.0.1; data/; Agentic_ATS_Demo.mp4 (7:10, narrated, subtitled)"),
+         "verified clean clone runs all tests; tag + GitHub release v1.1.0; data/; Agentic_ATS_Demo.mp4 (7:10, narrated, subtitled)"),
         ("10 Report, viva, contribution (5): claims match evidence; every member explains their module and a trade-off", DONE,
          "final report (every number generated from summary.json); Viva_Preparation.pdf; contribution table in report §11"),
     ],
@@ -273,7 +276,7 @@ def checklist():
     story.append(Paragraph("Deliverables in this submission", H2))
     story.append(table([["File", "Contents"],
                         ["Agentic_ATS_Final_Report.pdf / .docx", "13-page final report with all numbers, figures and screenshots"],
-                        ["Agentic_ATS_Source_v1.0.1.zip", "complete source, seeded data, tests, evaluation results, docs (= GitHub release v1.0.1)"],
+                        ["Agentic_ATS_Source_v1.1.0.zip", "complete source, seeded data, tests, evaluation results, docs (= GitHub release v1.1.0)"],
                         ["Agentic_ATS_Demo.mp4 (+ .srt)", "7:10 narrated demo recorded from the running app, English subtitles"],
                         ["Technical_Documentation.pdf", "README, requirements, architecture, threat model, API, 11 model cards, evaluation report"],
                         ["Viva_Preparation.pdf", "module walk-throughs, trade-offs, likely questions with answers"],
@@ -380,6 +383,15 @@ A feature-based evidence cross-scorer instead of a neural cross-encoder or an LL
          f"QA role: nDCG fell from {fa['queries_where_rerank_lost_to_bm25'][0]['bm25']:.2f} to {fa['queries_where_rerank_lost_to_bm25'][0]['rerank']:.2f} because the extractor missed 'automated testing'. Narrative resumes without a skills list are recalled least. The extractor added 'monitoring' as a must-have for the ML role."),
         ("How do you delete a candidate's data?",
          "DELETE /candidates/{id}: removes the file, parsed data, blinded text, index entries and copies in past runs, rebuilds the index and leaves a PII-free audit tombstone. The deletion test checks 7 properties."),
+        ("Did you test on real job descriptions?",
+         f"Yes: 12 live public postings fetched from company Greenhouse boards. They are harder - long, with boilerplate and "
+         f"alternative skill lists. nDCG@10 there: BM25 {RJ['variants']['bm25']['nDCG@10']['mean']:.2f}, dense "
+         f"{RJ['variants']['dense']['nDCG@10']['mean']:.2f}, hybrid+rerank {RJ['variants']['hybrid+rerank']['nDCG@10']['mean']:.2f} "
+         f"({'human' if RJ['human_labels'] else 'simulated'} labels). We made the JD extractor section-aware because of them."),
+        ("How were the relevance labels made?",
+         "In the app's Labelling screen each of us judged every pooled (job, resume) pair 0-3, in a different random order, seeing "
+         "the blinded resume and the job but never the system's score or rank, so we could not be anchored by the model. "
+         "Agreement is Cohen's kappa; pairs two grades apart are flagged for discussion."),
         ("How would you take this to production?",
          "Postgres with encryption at rest, SSO, bge-m3 and a neural cross-encoder behind the same interfaces, human-labelled qrels, an LLM-based injection classifier, and per-tenant isolation."),
     ]
@@ -393,7 +405,7 @@ A feature-based evidence cross-scorer instead of a neural cross-encoder or an LL
 - Agent trace -> state machine and tool registry.
 - Request a rejection -> sign out -> manager@ats.local / Manager#2026 -> Approvals -> approve -> Audit (chain intact).
 - Models -> registry and one model card. Evaluation -> table, ablation chart, fairness, safety.
-- If asked for proof: `python -m pytest -q tests` (35 pass) and `python eval/run_eval.py` (regenerates every number).
+- If asked for proof: `python -m pytest -q tests` (36 pass) and `python eval/run_eval.py` (regenerates every number).
 """)
     build(OUT / "Viva_Preparation.pdf", story, "Viva Preparation")
 

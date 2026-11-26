@@ -24,6 +24,10 @@ def main():
         STORE_DIR.mkdir(parents=True, exist_ok=True)
         for d in ("uploads", "index"):
             (STORE_DIR / d).mkdir(exist_ok=True)
+    import subprocess
+    from app.config import ROOT
+    if not (ROOT / "data/jobs_real/cache").exists():  # real postings are not redistributed: fetch them once (needs internet)
+        subprocess.run([sys.executable, str(ROOT / "data/fetch_real_jobs.py")], check=False)
     from app import db, services
     db.conn()
     print("Seeding (first start parses 300 resumes incl. OCR; ~2 minutes)..." if not db.q("SELECT id FROM users LIMIT 1") else "Store found.")

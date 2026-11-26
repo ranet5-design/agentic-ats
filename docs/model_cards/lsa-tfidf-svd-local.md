@@ -22,4 +22,4 @@ Alone: nDCG@10 0.771 (95% CI 0.726–0.814), Recall@50 0.987 (vs BM25 +0.5%, p=0
 ## Known limits
 Much weaker semantics than a transformer encoder; corpus-dependent (small corpora give noisy topics); no cross-lingual ability.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

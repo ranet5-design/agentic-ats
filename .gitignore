@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 store/
-eval/labels/*.tsv
 *.sqlite3*
 docs/demo/_work/
 docs/demo/*.mp4
+data/jobs_real/cache/

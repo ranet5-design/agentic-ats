@@ -22,4 +22,4 @@ Baseline: nDCG@10 0.767 (95% CI 0.714–0.819), Recall@50 0.942, MRR 0.972 over 
 ## Known limits
 No synonym handling: misses paraphrased experience; rewards term repetition (keyword stuffing) until the reranker downgrades it.
 
-_Generated from eval/results/summary.json (2026-11-27T01:01:29). Live p95 latency: GET /api/v1/models._
+_Generated from eval/results/summary.json (2026-11-27T02:16:27). Live p95 latency: GET /api/v1/models._

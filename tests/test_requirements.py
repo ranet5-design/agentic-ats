@@ -244,6 +244,28 @@ def test_FR19c_retention_purge_erases_expired_uploads_only(tmp_path):
     assert any(e["action"] == "retention.purge" for e in audit.recent(20))
 
 
+def test_FR21_human_relevance_labelling_two_blind_annotators(client, rec):
+    from app import labelling
+    from app.auth import create_user
+    text = (DATA / "jobs" / "J01.txt").read_text(encoding="utf-8")
+    services.create_job("Backend Engineer (real posting fixture)", text, "test", job_id="R99")
+    n = labelling.build_tasks()
+    assert n > 0
+    create_user("rania@ats.local", "A", "recruiter", "RaniaLabels#2026")
+    create_user("sadia@ats.local", "B", "recruiter", "SadiaLabels#2026")
+    a = {"Authorization": "Bearer " + client.post("/api/v1/auth/login", json={"email": "rania@ats.local", "password": "RaniaLabels#2026"}).json()["access_token"]}
+    b = {"Authorization": "Bearer " + client.post("/api/v1/auth/login", json={"email": "sadia@ats.local", "password": "SadiaLabels#2026"}).json()["access_token"]}
+    assert client.get("/api/v1/labels/next", headers=rec).status_code == 403          # only the two annotators
+    ta = client.get("/api/v1/labels/next", headers=a).json()["task"]
+    tb = client.get("/api/v1/labels/next", headers=b).json()["task"]
+    assert "score" not in json.dumps(ta) and ta["resume"]                          # blind to system scores
+    assert len({(x["qid"], x["candidate_id"]) for x in (ta, tb)}) >= 1
+    p = client.post("/api/v1/labels", json={"qid": ta["qid"], "candidate_id": ta["candidate_id"], "grade": 3}, headers=a).json()
+    assert p["A"] == 1 and p["B"] == 0                                              # independent progress
+    assert client.post("/api/v1/labels", json={"qid": ta["qid"], "candidate_id": ta["candidate_id"], "grade": 7}, headers=a).status_code == 422
+    assert client.post("/api/v1/labels/undo", headers=a).json()["progress"]["A"] == 0
+
+
 def test_FR20_audit_chain_detects_tampering():
     audit.log("t@x", "test.event", "T1", {"k": 1})
     assert audit.verify()["ok"]
