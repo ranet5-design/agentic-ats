@@ -230,6 +230,20 @@ def test_FR19_erasure_removes_data_index_and_run_copies(client, mgr, tmp_path):
     assert client.get(f"/api/v1/candidates/{r['id']}", headers=mgr).status_code == 404
 
 
+def test_FR19c_retention_purge_erases_expired_uploads_only(tmp_path):
+    src = DATA / "resumes" / first("pdf")[1]["file"]
+    probe = tmp_path / ("old_upload" + src.suffix)
+    probe.write_bytes(src.read_bytes() + b"\n%retention\n")
+    r = services.ingest(probe, "test")
+    db.x("UPDATE candidates SET created_at=? WHERE id=?", (db.now() - 400 * 86400, r["id"]))  # 400 days old
+    seed_before = db.q("SELECT COUNT(*) n FROM candidates WHERE source='seed' AND deleted_at IS NULL", one=True)["n"]
+    erased = services.retention_purge("test", days=180)
+    assert r["id"] in erased
+    assert db.q("SELECT deleted_at FROM candidates WHERE id=?", (r["id"],), one=True)["deleted_at"]
+    assert db.q("SELECT COUNT(*) n FROM candidates WHERE source='seed' AND deleted_at IS NULL", one=True)["n"] == seed_before
+    assert any(e["action"] == "retention.purge" for e in audit.recent(20))
+
+
 def test_FR20_audit_chain_detects_tampering():
     audit.log("t@x", "test.event", "T1", {"k": 1})
     assert audit.verify()["ok"]

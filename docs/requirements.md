@@ -1,4 +1,4 @@
-# Definition and requirements
+﻿# Definition and requirements
 
 ## Scope
 
@@ -54,7 +54,7 @@ interview scheduling, multi-tenant organisations, payroll/HR onboarding, non-Eng
 | FR-16 | Every explanation claim links to a verifiable resume span; every item names the model ids used | `test_FR16_every_evidence_span_matches_resume_and_items_name_models` |
 | FR-17 | Model registry API (`/api/v1/models`) with version, task, cost and latency; model cards; async ranking contract (202 + Location + idempotency) | `test_FR17_model_registry_api_lists_every_model_used`, `test_FR17b_async_ranking_contract` |
 | FR-18 | Reject/offer/advance require approval by a different authenticated hiring manager, signed; the system never takes an adverse action itself | `test_FR18_consequential_actions_need_another_humans_signed_approval`, `test_FR18b_system_never_rejects_automatically` |
-| FR-19 | Right to erasure: file, parsed data, index entries and stored run copies removed; PII-free tombstone kept | `test_FR19_erasure_removes_data_index_and_run_copies`, eval deletion test |
+| FR-19 | Right to erasure: file, parsed data, index entries and stored run copies removed; PII-free tombstone kept; retention purge erases uploads older than the retention window | `test_FR19_erasure_removes_data_index_and_run_copies`, `test_FR19c_retention_purge_erases_expired_uploads_only`, eval deletion test |
 | FR-20 | Append-only, hash-chained audit log with tamper verification | `test_FR20_audit_chain_detects_tampering` |
 
 ## Non-functional requirements (10)
@@ -76,4 +76,4 @@ Usability and accessibility (rubric criterion 7) are checked manually against th
 `docs/architecture.md` §UI: skip link, keyboard shortcuts, focus trap in the drawer, ARIA live
 regions, and empty/error states on every screen.
 
-Run all tests with `python -m pytest -q tests` (34 tests).
+Run all tests with `python -m pytest -q tests` (35 tests).

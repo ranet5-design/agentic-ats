@@ -60,7 +60,7 @@ tb(["Headline result", "Value"], [
     ["Cost per 1,000 rankings", f"$0.00 offline; ${S['performance']['cost_per_1000_rankings_with_hosted_judge_usd']} with the hosted LLM judge"],
     ["Safety", f"deletion test {'PASS' if S['safety']['deletion']['passed'] else 'FAIL'}; injection suite "
                f"{S['safety']['injection']['detected']}/{S['safety']['injection']['total']} detected, 0 rank changes; blind invariance delta 0"],
-    ["Tests", "34 requirement-traced tests, all passing"],
+    ["Tests", "35 requirement-traced tests, all passing"],
 ], [2.6, 3.9])
 p("Important caveat stated up front: the relevance judgements in this report come from two simulated annotators (grades "
   "derived from the dataset generator's hidden candidate profiles plus independent noise), because the corpus is synthetic. "
@@ -72,7 +72,7 @@ h1("2. Definition and requirements")
 p("Scope: one hiring team; resumes in PDF, DOCX and scanned PDF; job descriptions in recruiter prose. Users: recruiter, "
   "hiring manager (approver), admin. Out of scope: job boards, candidate portal, scheduling, non-English resumes. "
   "We wrote 20 functional and 10 non-functional requirements, each traced to an automated test "
-  "(docs/requirements.md). All 34 tests pass (python -m pytest -q tests).")
+  "(docs/requirements.md). All 35 tests pass (python -m pytest -q tests).")
 tb(["ID", "Requirement (abridged)", "Test"], [
     ["FR-01..04", "Parse PDF/DOCX/scan with OCR fallback; provenance + confidence on every field; skill normalisation; hidden text & injection detection", "test_FR01-04"],
     ["FR-05..10", "Job extraction; BM25; dense; RRF; filters; versioned index", "test_FR05-10"],
@@ -250,11 +250,12 @@ p("Reproducibility: python data/generate_dataset.py (seed 42) -> python scripts/
   "and the qrels with both annotators' grades in eval/results/qrels.tsv.")
 
 h1("10. Deliverables and demo")
-bl([f"Source code: {REPO} (release tag v1.0.0). Clean clone: git clone, pip install -r requirements.txt, python run.py.",
+bl([f"Source code: {REPO} (release tag v1.0.1). Clean clone: git clone, pip install -r requirements.txt, python run.py.",
     "Seeded offline data: 300 resumes (PDF, two-column PDF, DOCX, scanned PDF), 12 job descriptions, 50-resume parsing golden set.",
-    "Evaluation: eval/results/ (summary.json, report.md, per_query.csv, qrels.tsv, charts).",
+    "Evaluation: eval/results/ (summary.json, report.md, per_query.csv, qrels.tsv, charts); blank human labelling sheets for the two annotators in eval/labels/.",
     "Documentation: README, requirements & traceability, architecture, threat model, 11 model cards, OpenAPI 3.1 spec, this report.",
-    "Demo video: 8-minute narrated walkthrough following docs/demo_video_script.md (shot list with timings and narration)."])
+    "Demo video: Agentic_ATS_Demo.mp4 (7 min 10 s, 1280x720, narrated, English subtitles), recorded from the running app by scripts/record_demo.py; shot list in docs/demo_video_script.md.",
+    "Viva preparation, brief compliance checklist and combined technical documentation are provided as separate PDFs."])
 
 h1("11. Team contribution")
 tb(["Member", "Roll no.", "Module owned", "Trade-off they defend in the viva"], [[a, b, c, d] for a, b, c, d in TEAM], [1.2, 0.7, 2.2, 2.4])
@@ -281,7 +282,7 @@ def build_docx(path):
     t = d.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     t.add_run("Semester Project - Final Report").font.size = Pt(15)
     for line in [COURSE, f"Instructor: {INSTRUCTOR}", "Team: " + ", ".join(f"{a} ({b})" for a, b, _, _ in TEAM),
-                 f"Release v1.0.0 - {date.today().strftime('%d %B %Y')}", REPO]:
+                 f"Release v1.0.1 - {date.today().strftime('%d %B %Y')}", REPO]:
         x = d.add_paragraph(line); x.alignment = WD_ALIGN_PARAGRAPH.CENTER
     d.add_page_break()
     for b in B:
@@ -339,7 +340,7 @@ def build_pdf(path):
     story = [Spacer(1, 1.6 * inch), Paragraph("Advanced Agentic Applicant Tracking System", title),
              Paragraph("Semester Project - Final Report", ParagraphStyle("st", parent=center, fontSize=15)), Spacer(1, 0.4 * inch)]
     for line in [COURSE, f"Instructor: {INSTRUCTOR}", "Team: " + ", ".join(f"{a} ({b})" for a, b, _, _ in TEAM),
-                 f"Release v1.0.0 - {date.today().strftime('%d %B %Y')}", REPO]:
+                 f"Release v1.0.1 - {date.today().strftime('%d %B %Y')}", REPO]:
         story.append(Paragraph(escape(line), center))
     story.append(PageBreak())
     W = A4[0] - 1.6 * inch

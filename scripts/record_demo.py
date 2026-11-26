@@ -155,9 +155,9 @@ SCENES = [
         "zero. Thank you for watching."),
          slide="Thank you", sub=f"hybrid + rerank nDCG@10 {V['hybrid+rerank']['nDCG@10']['mean']:.3f} vs BM25 {V['bm25']['nDCG@10']['mean']:.3f} "
                                 f"(+{rr['rel_gain_pct']:.1f}%, p={rr['p_value']})",
-         bullets=["34 requirement-traced tests passing", "Model registry, model cards, OpenAPI 3.1",
+         bullets=["35 requirement-traced tests passing", "Model registry, model cards, OpenAPI 3.1",
                   "Signed human approvals · hash-chained audit · erasure",
-                  "github.com/ranet5-design/agentic-ats · release v1.0.0"],
+                  "github.com/ranet5-design/agentic-ats · release v1.0.1"],
          foot="Rania Saleem (629) · Sadia Imran (241)"),
 ]
 

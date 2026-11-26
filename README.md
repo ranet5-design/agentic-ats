@@ -45,7 +45,7 @@ Demo accounts (local test data only — change them for any real use):
 python data/generate_dataset.py   # regenerate the seeded corpus (deterministic, seed 42)
 python scripts/reset_store.py     # wipe store/ and ingest the 300 resumes, build index v1
 python eval/run_eval.py           # full evaluation -> eval/results/ (summary.json, report.md, charts)
-python -m pytest -q tests         # 34 requirement-traced tests
+python -m pytest -q tests         # 35 requirement-traced tests
 ```
 
 Optional:
