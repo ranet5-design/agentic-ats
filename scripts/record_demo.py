@@ -72,7 +72,7 @@ SCENES = [
          slide="Advanced Agentic Applicant Tracking System",
          sub="Retrieve broadly · rank carefully · explain with evidence · leave the decision to a person",
          bullets=["300 seeded resumes: PDF, DOCX, two-column and scanned", "12 job descriptions · runs fully offline",
-                  "Web Design and Development Lab · Section F"], foot="Rania Saleem (629) · Sadia Imran (241)"),
+                  "Web Design and Development Lab · Section F"], foot="Rania Saleem (FALL-2023-629) · Sadia Imran (FALL-2023-241)"),
     dict(id="arch", text=(
         "Here is the architecture. The engineering is deliberately layered. Classic retrieval does the broad and cheap work: "
         "BM25 catches exact terms and acronyms, and a dense embedding model catches paraphrase. Reciprocal rank fusion "
@@ -158,7 +158,7 @@ SCENES = [
          bullets=["35 requirement-traced tests passing", "Model registry, model cards, OpenAPI 3.1",
                   "Signed human approvals · hash-chained audit · erasure",
                   "github.com/ranet5-design/agentic-ats · release v1.0.1"],
-         foot="Rania Saleem (629) · Sadia Imran (241)"),
+         foot="Rania Saleem (FALL-2023-629) · Sadia Imran (FALL-2023-241)"),
 ]
 
 

@@ -25,7 +25,7 @@ OUT = ROOT / "docs" / "report"
 S = json.loads((ROOT / "eval/results/summary.json").read_text())
 V = S["retrieval"]["variants"]
 REPO = "https://github.com/ranet5-design/agentic-ats"
-TEAM = "Rania Saleem (629) · Sadia Imran (241)"
+TEAM = "Rania Saleem (FALL-2023-629) · Sadia Imran (FALL-2023-241)"
 
 # ---------------------------------------------------------------- fonts (unicode: arrows, ≥, box drawing)
 FD = Path("C:/Windows/Fonts")
