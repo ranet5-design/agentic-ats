@@ -1,0 +1,16 @@
+Data Analyst
+
+About the role
+Turn operational data into clear answers for the commercial team.
+
+Requirements (must have)
+- 1+ years of relevant professional experience
+- Experience with relational databases and SQL
+- Experience with data analysis
+- Experience with data visualisation (Tableau or Power BI)
+
+Nice to have
+- strong Python
+- statistics and experiment design
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

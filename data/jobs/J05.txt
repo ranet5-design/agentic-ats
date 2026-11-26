@@ -1,0 +1,19 @@
+DevOps / Site Reliability Engineer
+
+About the role
+Own the reliability of our cloud platform and developer tooling.
+
+Requirements (must have)
+- 3+ years of relevant professional experience
+- Experience with Kubernetes (k8s) in production
+- Experience with Docker and containerised deployment
+- Experience with CI/CD pipelines
+- Experience with infrastructure as code (Terraform)
+- Experience with Linux administration
+
+Nice to have
+- AWS
+- observability and monitoring
+- strong Python
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

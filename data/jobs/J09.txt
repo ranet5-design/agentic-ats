@@ -1,0 +1,16 @@
+QA Automation Engineer
+
+About the role
+Raise the quality bar across our release train with automation.
+
+Requirements (must have)
+- 2+ years of relevant professional experience
+- Experience with automated testing
+- Experience with CI/CD pipelines
+
+Nice to have
+- strong Python
+- modern JavaScript
+- Agile / Scrum
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

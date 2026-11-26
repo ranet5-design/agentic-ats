@@ -1,0 +1,17 @@
+Security Engineer
+
+About the role
+Protect our customers' data across application and cloud infrastructure.
+
+Requirements (must have)
+- 3+ years of relevant professional experience
+- Experience with application and infrastructure security
+- Experience with networking fundamentals
+- Experience with Linux administration
+
+Nice to have
+- AWS
+- strong Python
+- observability and monitoring
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

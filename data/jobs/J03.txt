@@ -1,0 +1,18 @@
+Machine Learning Engineer
+
+About the role
+You will take models from notebook to production for our recommendation and search systems.
+
+Requirements (must have)
+- 3+ years of relevant professional experience
+- Experience with strong Python
+- Experience with machine learning
+- Experience with deep learning (PyTorch or TensorFlow)
+- Experience with deploying and monitoring models in production (MLOps)
+
+Nice to have
+- Kubernetes (k8s) in production
+- NLP
+- AWS
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

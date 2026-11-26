@@ -1,0 +1,17 @@
+Frontend Engineer (React)
+
+About the role
+Join the web team building our customer dashboard used by 200k merchants.
+
+Requirements (must have)
+- 2+ years of relevant professional experience
+- Experience with modern JavaScript
+- Experience with React
+- Experience with HTML and CSS
+
+Nice to have
+- TypeScript
+- automated testing
+- working from Figma designs
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

@@ -1,0 +1,175 @@
+{
+  "J01": {
+    "role": "backend",
+    "must": [
+      "python",
+      "sql",
+      "rest_api",
+      "docker"
+    ],
+    "nice": [
+      "kubernetes",
+      "aws",
+      "microservices",
+      "ci_cd"
+    ],
+    "min_years": 4
+  },
+  "J02": {
+    "role": "frontend",
+    "must": [
+      "javascript",
+      "react",
+      "html_css"
+    ],
+    "nice": [
+      "typescript",
+      "testing",
+      "figma"
+    ],
+    "min_years": 2
+  },
+  "J03": {
+    "role": "ml_engineer",
+    "must": [
+      "python",
+      "machine_learning",
+      "deep_learning",
+      "mlops"
+    ],
+    "nice": [
+      "kubernetes",
+      "nlp",
+      "aws"
+    ],
+    "min_years": 3
+  },
+  "J04": {
+    "role": "data_scientist",
+    "must": [
+      "python",
+      "machine_learning",
+      "statistics",
+      "sql"
+    ],
+    "nice": [
+      "nlp",
+      "data_viz",
+      "spark"
+    ],
+    "min_years": 2
+  },
+  "J05": {
+    "role": "devops",
+    "must": [
+      "kubernetes",
+      "docker",
+      "ci_cd",
+      "terraform",
+      "linux"
+    ],
+    "nice": [
+      "aws",
+      "monitoring",
+      "python"
+    ],
+    "min_years": 3
+  },
+  "J06": {
+    "role": "data_analyst",
+    "must": [
+      "sql",
+      "data_analysis",
+      "data_viz"
+    ],
+    "nice": [
+      "python",
+      "statistics"
+    ],
+    "min_years": 1
+  },
+  "J07": {
+    "role": "data_engineer",
+    "must": [
+      "python",
+      "sql",
+      "etl",
+      "spark"
+    ],
+    "nice": [
+      "aws",
+      "docker",
+      "nosql"
+    ],
+    "min_years": 3
+  },
+  "J08": {
+    "role": "mobile",
+    "must": [
+      "android",
+      "rest_api",
+      "git"
+    ],
+    "nice": [
+      "testing",
+      "flutter"
+    ],
+    "min_years": 2
+  },
+  "J09": {
+    "role": "qa",
+    "must": [
+      "testing",
+      "ci_cd"
+    ],
+    "nice": [
+      "python",
+      "javascript",
+      "agile"
+    ],
+    "min_years": 2
+  },
+  "J10": {
+    "role": "security",
+    "must": [
+      "security",
+      "networking",
+      "linux"
+    ],
+    "nice": [
+      "aws",
+      "python",
+      "monitoring"
+    ],
+    "min_years": 3
+  },
+  "J11": {
+    "role": "product_manager",
+    "must": [
+      "product_management",
+      "agile",
+      "communication"
+    ],
+    "nice": [
+      "data_analysis",
+      "ux_research",
+      "sql"
+    ],
+    "min_years": 3
+  },
+  "J12": {
+    "role": "fullstack",
+    "must": [
+      "javascript",
+      "node",
+      "react",
+      "sql"
+    ],
+    "nice": [
+      "typescript",
+      "docker",
+      "aws"
+    ],
+    "min_years": 2
+  }
+}

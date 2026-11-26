@@ -1,0 +1,16 @@
+Android Developer
+
+About the role
+Build the Android app used daily by our riders and drivers.
+
+Requirements (must have)
+- 2+ years of relevant professional experience
+- Experience with Android development in Kotlin
+- Experience with designing RESTful APIs
+- Experience with Git
+
+Nice to have
+- automated testing
+- Flutter
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

@@ -1,0 +1,18 @@
+Data Engineer
+
+About the role
+Build the pipelines that feed our warehouse and ML features.
+
+Requirements (must have)
+- 3+ years of relevant professional experience
+- Experience with strong Python
+- Experience with relational databases and SQL
+- Experience with building ETL / data pipelines
+- Experience with Spark
+
+Nice to have
+- AWS
+- Docker and containerised deployment
+- NoSQL stores
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

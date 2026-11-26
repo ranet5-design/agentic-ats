@@ -1,0 +1,18 @@
+Full-Stack JavaScript Developer
+
+About the role
+Ship features end to end across our JavaScript stack.
+
+Requirements (must have)
+- 2+ years of relevant professional experience
+- Experience with modern JavaScript
+- Experience with Node.js
+- Experience with React
+- Experience with relational databases and SQL
+
+Nice to have
+- TypeScript
+- Docker and containerised deployment
+- AWS
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

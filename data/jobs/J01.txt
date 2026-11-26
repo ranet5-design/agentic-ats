@@ -1,0 +1,19 @@
+Senior Backend Engineer (Python)
+
+About the role
+We are growing the platform team that runs our payments and ledger services.
+
+Requirements (must have)
+- 4+ years of relevant professional experience
+- Experience with strong Python
+- Experience with relational databases and SQL
+- Experience with designing RESTful APIs
+- Experience with Docker and containerised deployment
+
+Nice to have
+- Kubernetes (k8s) in production
+- AWS
+- microservice architectures
+- CI/CD pipelines
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

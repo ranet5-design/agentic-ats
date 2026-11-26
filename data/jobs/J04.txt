@@ -1,0 +1,18 @@
+Data Scientist
+
+About the role
+Help the growth team understand customers and design experiments that move metrics.
+
+Requirements (must have)
+- 2+ years of relevant professional experience
+- Experience with strong Python
+- Experience with machine learning
+- Experience with statistics and experiment design
+- Experience with relational databases and SQL
+
+Nice to have
+- NLP
+- data visualisation (Tableau or Power BI)
+- Spark
+
+We are an equal-opportunity employer. Location: Lahore (hybrid).

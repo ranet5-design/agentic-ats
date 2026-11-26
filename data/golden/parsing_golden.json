@@ -1,0 +1,1680 @@
+{
+  "C001": {
+    "file": "C001_Laura_Patel.pdf",
+    "format": "pdf",
+    "name": "Laura Patel",
+    "email": "laura.patel001@example.com",
+    "phone": "+92 308 5243311",
+    "years_experience": 2.1,
+    "degree": "BS Information Technology",
+    "grad_year": 2023,
+    "skills": [
+      "data_analysis",
+      "data_viz",
+      "python",
+      "sql"
+    ],
+    "true_skills": [
+      "data_analysis",
+      "data_viz",
+      "python",
+      "sql"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C002": {
+    "file": "C002_Noah_Raza.docx",
+    "format": "docx",
+    "name": "Noah Raza",
+    "email": "noah.raza002@example.com",
+    "phone": "+92 331 5194038",
+    "years_experience": 3.0,
+    "degree": "MS Data Science",
+    "grad_year": 2022,
+    "skills": [
+      "aws",
+      "ci_cd",
+      "docker",
+      "etl",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "true_skills": [
+      "aws",
+      "ci_cd",
+      "docker",
+      "etl",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "education"
+    ]
+  },
+  "C003": {
+    "file": "C003_James_Chaudhry.pdf",
+    "format": "pdf",
+    "name": "James Chaudhry",
+    "email": "james.chaudhry003@example.com",
+    "phone": "+92 349 8357303",
+    "years_experience": 4.3,
+    "degree": "BS Software Engineering",
+    "grad_year": 2021,
+    "skills": [
+      "ci_cd",
+      "docker",
+      "kubernetes",
+      "linux",
+      "python",
+      "terraform"
+    ],
+    "true_skills": [
+      "ci_cd",
+      "docker",
+      "kubernetes",
+      "linux",
+      "python",
+      "terraform"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C004": {
+    "file": "C004_Kamran_Iqbal.pdf",
+    "format": "pdf",
+    "name": "Kamran Iqbal",
+    "email": "kamran.iqbal004@example.com",
+    "phone": "+92 311 2722846",
+    "years_experience": 7.1,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2019,
+    "skills": [
+      "agile",
+      "aws",
+      "docker",
+      "git",
+      "javascript",
+      "node",
+      "nosql",
+      "rest_api",
+      "sql"
+    ],
+    "true_skills": [
+      "agile",
+      "aws",
+      "docker",
+      "git",
+      "javascript",
+      "node",
+      "nosql",
+      "rest_api",
+      "sql"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C005": {
+    "file": "C005_Bilal_Siddiqui.pdf",
+    "format": "scan",
+    "name": "Bilal Siddiqui",
+    "email": "bilal.siddiqui005@example.com",
+    "phone": "+92 310 4982698",
+    "years_experience": 7.2,
+    "degree": "BS Computer Science",
+    "grad_year": 2019,
+    "skills": [
+      "docker",
+      "gcp",
+      "machine_learning",
+      "mlops"
+    ],
+    "true_skills": [
+      "docker",
+      "gcp",
+      "machine_learning",
+      "mlops"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C006": {
+    "file": "C006_Saad_Ahmed.pdf",
+    "format": "pdf",
+    "name": "Saad Ahmed",
+    "email": "saad.ahmed006@example.com",
+    "phone": "+92 307 4681019",
+    "years_experience": 1.3,
+    "degree": "BS Design",
+    "grad_year": 2024,
+    "skills": [
+      "agile",
+      "communication",
+      "figma",
+      "html_css",
+      "ux_research"
+    ],
+    "true_skills": [
+      "agile",
+      "communication",
+      "figma",
+      "html_css",
+      "ux_research"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C007": {
+    "file": "C007_Bilal_Iqbal.docx",
+    "format": "docx",
+    "name": "Bilal Iqbal",
+    "email": "bilal.iqbal007@example.com",
+    "phone": "+92 322 6701191",
+    "years_experience": 5.8,
+    "degree": "BS Computer Science",
+    "grad_year": 2021,
+    "skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "python",
+      "statistics"
+    ],
+    "true_skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "python",
+      "statistics"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C008": {
+    "file": "C008_Kamran_Patel.pdf",
+    "format": "pdf",
+    "name": "Kamran Patel",
+    "email": "kamran.patel008@example.com",
+    "phone": "+92 318 7345068",
+    "years_experience": 1.8,
+    "degree": "BBA",
+    "grad_year": 2024,
+    "skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "javascript",
+      "leadership",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "true_skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "javascript",
+      "leadership",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C009": {
+    "file": "C009_Mahnoor_Qureshi.docx",
+    "format": "docx",
+    "name": "Mahnoor Qureshi",
+    "email": "mahnoor.qureshi009@example.com",
+    "phone": "+92 347 4003096",
+    "years_experience": 4.3,
+    "degree": "BS Software Engineering",
+    "grad_year": 2022,
+    "skills": [
+      "aws",
+      "docker",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "true_skills": [
+      "aws",
+      "docker",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C010": {
+    "file": "C010_Fatima_Nguyen.pdf",
+    "format": "scan",
+    "name": "Fatima Nguyen",
+    "email": "fatima.nguyen010@example.com",
+    "phone": "+92 327 9704367",
+    "years_experience": 4.8,
+    "degree": "BS Computer Science",
+    "grad_year": 2021,
+    "skills": [
+      "azure",
+      "ci_cd",
+      "gcp",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "true_skills": [
+      "azure",
+      "ci_cd",
+      "gcp",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C011": {
+    "file": "C011_Ayesha_Garcia.pdf",
+    "format": "pdf",
+    "name": "Ayesha Garcia",
+    "email": "ayesha.garcia011@example.com",
+    "phone": "+92 323 6523752",
+    "years_experience": 3.6,
+    "degree": "BS Computer Science",
+    "grad_year": 2023,
+    "skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "monitoring",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "monitoring",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "education"
+    ]
+  },
+  "C012": {
+    "file": "C012_Iqra_Butt.docx",
+    "format": "docx",
+    "name": "Iqra Butt",
+    "email": "iqra.butt012@example.com",
+    "phone": "+92 313 4521118",
+    "years_experience": 2.5,
+    "degree": "BS Software Engineering",
+    "grad_year": 2023,
+    "skills": [
+      "git",
+      "javascript",
+      "node",
+      "react",
+      "sql"
+    ],
+    "true_skills": [
+      "git",
+      "javascript",
+      "node",
+      "react",
+      "sql"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C013": {
+    "file": "C013_Priya_Brown.pdf",
+    "format": "pdf",
+    "name": "Priya Brown",
+    "email": "priya.brown013@example.com",
+    "phone": "+92 305 3331197",
+    "years_experience": 1.4,
+    "degree": "BS Computer Science",
+    "grad_year": 2024,
+    "skills": [
+      "aws",
+      "ci_cd",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "true_skills": [
+      "aws",
+      "ci_cd",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "education",
+      "personal"
+    ]
+  },
+  "C014": {
+    "file": "C014_Mahnoor_Qureshi.pdf",
+    "format": "pdf",
+    "name": "Mahnoor Qureshi",
+    "email": "mahnoor.qureshi014@example.com",
+    "phone": "+92 317 2822649",
+    "years_experience": 4.5,
+    "degree": "MS Computer Science",
+    "grad_year": 2022,
+    "skills": [
+      "data_analysis",
+      "deep_learning",
+      "git",
+      "machine_learning",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "data_analysis",
+      "deep_learning",
+      "git",
+      "machine_learning",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C015": {
+    "file": "C015_Kamran_Nguyen.pdf",
+    "format": "scan",
+    "name": "Kamran Nguyen",
+    "email": "kamran.nguyen015@example.com",
+    "phone": "+92 306 4464154",
+    "years_experience": 2.7,
+    "degree": "BS Information Technology",
+    "grad_year": 2024,
+    "skills": [
+      "aws",
+      "ci_cd",
+      "computer_vision",
+      "etl",
+      "gcp",
+      "nosql",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "true_skills": [
+      "aws",
+      "ci_cd",
+      "computer_vision",
+      "etl",
+      "gcp",
+      "nosql",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C016": {
+    "file": "C016_Nida_Patel.pdf",
+    "format": "pdf",
+    "name": "Nida Patel",
+    "email": "nida.patel016@example.com",
+    "phone": "+92 335 5990361",
+    "years_experience": 0.5,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2026,
+    "skills": [
+      "aws",
+      "etl",
+      "nosql",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "true_skills": [
+      "aws",
+      "etl",
+      "nosql",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C017": {
+    "file": "C017_Rahul_Garcia.docx",
+    "format": "docx",
+    "name": "Rahul Garcia",
+    "email": "rahul.garcia017@example.com",
+    "phone": "+92 345 7880270",
+    "years_experience": 2.4,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2023,
+    "skills": [
+      "computer_vision",
+      "data_analysis",
+      "git",
+      "machine_learning",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "computer_vision",
+      "data_analysis",
+      "git",
+      "machine_learning",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C018": {
+    "file": "C018_Emily_Chen.pdf",
+    "format": "pdf",
+    "name": "Emily Chen",
+    "email": "emily.chen018@example.com",
+    "phone": "+92 301 5065012",
+    "years_experience": 7.6,
+    "degree": "MS Data Science",
+    "grad_year": 2019,
+    "skills": [
+      "data_analysis",
+      "etl",
+      "python",
+      "sql"
+    ],
+    "true_skills": [
+      "data_analysis",
+      "etl",
+      "python",
+      "sql"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C019": {
+    "file": "C019_Wei_Garcia.docx",
+    "format": "docx",
+    "name": "Wei Garcia",
+    "email": "wei.garcia019@example.com",
+    "phone": "+92 343 8416504",
+    "years_experience": 5.1,
+    "degree": "MS Computer Science",
+    "grad_year": 2020,
+    "skills": [
+      "azure",
+      "ci_cd",
+      "linux",
+      "networking",
+      "security"
+    ],
+    "true_skills": [
+      "azure",
+      "ci_cd",
+      "linux",
+      "networking",
+      "security"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C020": {
+    "file": "C020_Ali_Raza.pdf",
+    "format": "scan",
+    "name": "Ali Raza",
+    "email": "ali.raza020@example.com",
+    "phone": "+92 305 6413664",
+    "years_experience": 3.2,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2023,
+    "skills": [
+      "docker",
+      "javascript",
+      "node",
+      "react",
+      "rest_api",
+      "sql",
+      "testing"
+    ],
+    "true_skills": [
+      "docker",
+      "javascript",
+      "node",
+      "react",
+      "rest_api",
+      "sql",
+      "testing"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C021": {
+    "file": "C021_Hassan_Garcia.pdf",
+    "format": "pdf",
+    "name": "Hassan Garcia",
+    "email": "hassan.garcia021@example.com",
+    "phone": "+92 331 9995633",
+    "years_experience": 3.8,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2022,
+    "skills": [
+      "docker",
+      "etl",
+      "gcp",
+      "python",
+      "spark"
+    ],
+    "true_skills": [
+      "docker",
+      "etl",
+      "gcp",
+      "python",
+      "spark"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C022": {
+    "file": "C022_Saad_Malik.docx",
+    "format": "docx",
+    "name": "Saad Malik",
+    "email": "saad.malik022@example.com",
+    "phone": "+92 341 2005341",
+    "years_experience": 4.3,
+    "degree": "BBA",
+    "grad_year": 2021,
+    "skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "leadership",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "true_skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "leadership",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C023": {
+    "file": "C023_Sadia_Kumar.pdf",
+    "format": "pdf",
+    "name": "Sadia Kumar",
+    "email": "sadia.kumar023@example.com",
+    "phone": "+92 315 6750028",
+    "years_experience": 1.6,
+    "degree": "BS Psychology",
+    "grad_year": 2024,
+    "skills": [
+      "accounting",
+      "communication",
+      "data_analysis",
+      "data_viz"
+    ],
+    "true_skills": [
+      "accounting",
+      "communication",
+      "data_analysis",
+      "data_viz"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "education",
+      "personal"
+    ]
+  },
+  "C024": {
+    "file": "C024_Bilal_Patel.pdf",
+    "format": "pdf",
+    "name": "Bilal Patel",
+    "email": "bilal.patel024@example.com",
+    "phone": "+92 302 4426243",
+    "years_experience": 2.8,
+    "degree": "MBA",
+    "grad_year": 2023,
+    "skills": [
+      "agile",
+      "communication",
+      "leadership",
+      "recruiting"
+    ],
+    "true_skills": [
+      "agile",
+      "communication",
+      "leadership",
+      "recruiting"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C025": {
+    "file": "C025_Imran_Khan.pdf",
+    "format": "scan",
+    "name": "Imran Khan",
+    "email": "imran.khan025@example.com",
+    "phone": "+92 314 9072704",
+    "years_experience": 2.1,
+    "degree": "BS Design",
+    "grad_year": 2023,
+    "skills": [
+      "agile",
+      "figma",
+      "html_css",
+      "ux_research"
+    ],
+    "true_skills": [
+      "agile",
+      "figma",
+      "html_css",
+      "ux_research"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C026": {
+    "file": "C026_Sadia_Iqbal.pdf",
+    "format": "pdf",
+    "name": "Sadia Iqbal",
+    "email": "sadia.iqbal026@example.com",
+    "phone": "+92 333 3595845",
+    "years_experience": 3.9,
+    "degree": "BS Information Technology",
+    "grad_year": 2022,
+    "skills": [
+      "git",
+      "javascript",
+      "node",
+      "nosql",
+      "rest_api",
+      "sql"
+    ],
+    "true_skills": [
+      "git",
+      "javascript",
+      "node",
+      "nosql",
+      "rest_api",
+      "sql"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C027": {
+    "file": "C027_Bilal_Raza.docx",
+    "format": "docx",
+    "name": "Bilal Raza",
+    "email": "bilal.raza027@example.com",
+    "phone": "+92 333 5066006",
+    "years_experience": 2.4,
+    "degree": "BS Software Engineering",
+    "grad_year": 2024,
+    "skills": [
+      "data_analysis",
+      "git",
+      "machine_learning",
+      "nlp",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "data_analysis",
+      "git",
+      "machine_learning",
+      "nlp",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C028": {
+    "file": "C028_Sana_Smith.pdf",
+    "format": "pdf",
+    "name": "Sana Smith",
+    "email": "sana.smith028@example.com",
+    "phone": "+92 331 2833314",
+    "years_experience": 2.2,
+    "degree": "BBA",
+    "grad_year": 2024,
+    "skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "leadership",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "true_skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "leadership",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C029": {
+    "file": "C029_Amna_Raza.docx",
+    "format": "docx",
+    "name": "Amna Raza",
+    "email": "amna.raza029@example.com",
+    "phone": "+92 318 2849490",
+    "years_experience": 0.9,
+    "degree": "BS Software Engineering",
+    "grad_year": 2026,
+    "skills": [
+      "aws",
+      "azure",
+      "linux",
+      "monitoring",
+      "networking",
+      "python",
+      "security"
+    ],
+    "true_skills": [
+      "aws",
+      "azure",
+      "linux",
+      "monitoring",
+      "networking",
+      "python",
+      "security"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C030": {
+    "file": "C030_Sana_Ahmed.pdf",
+    "format": "scan",
+    "name": "Sana Ahmed",
+    "email": "sana.ahmed030@example.com",
+    "phone": "+92 301 4541139",
+    "years_experience": 5.5,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2021,
+    "skills": [
+      "aws",
+      "docker",
+      "etl",
+      "python",
+      "sql"
+    ],
+    "true_skills": [
+      "aws",
+      "docker",
+      "etl",
+      "python",
+      "sql"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C031": {
+    "file": "C031_Iqra_Kumar.pdf",
+    "format": "pdf",
+    "name": "Iqra Kumar",
+    "email": "iqra.kumar031@example.com",
+    "phone": "+92 320 7043247",
+    "years_experience": 9.6,
+    "degree": "MS Computer Science",
+    "grad_year": 2017,
+    "skills": [
+      "docker",
+      "graphql",
+      "javascript",
+      "node",
+      "react",
+      "rest_api",
+      "sql",
+      "typescript"
+    ],
+    "true_skills": [
+      "docker",
+      "graphql",
+      "javascript",
+      "node",
+      "react",
+      "rest_api",
+      "sql",
+      "typescript"
+    ],
+    "n_positions": 4,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C032": {
+    "file": "C032_Faisal_Hussain.docx",
+    "format": "docx",
+    "name": "Faisal Hussain",
+    "email": "faisal.hussain032@example.com",
+    "phone": "+92 313 4550743",
+    "years_experience": 4.4,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2022,
+    "skills": [
+      "ci_cd",
+      "docker",
+      "git",
+      "kubernetes",
+      "linux",
+      "monitoring",
+      "networking",
+      "terraform"
+    ],
+    "true_skills": [
+      "ci_cd",
+      "docker",
+      "git",
+      "kubernetes",
+      "linux",
+      "monitoring",
+      "networking",
+      "terraform"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C033": {
+    "file": "C033_Laura_Patel.pdf",
+    "format": "pdf",
+    "name": "Laura Patel",
+    "email": "laura.patel033@example.com",
+    "phone": "+92 305 4156740",
+    "years_experience": 6.4,
+    "degree": "MS Computer Science",
+    "grad_year": 2020,
+    "skills": [
+      "aws",
+      "ci_cd",
+      "docker",
+      "etl",
+      "monitoring",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "true_skills": [
+      "aws",
+      "ci_cd",
+      "docker",
+      "etl",
+      "monitoring",
+      "python",
+      "spark",
+      "sql"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C034": {
+    "file": "C034_Ahmed_Siddiqui.pdf",
+    "format": "pdf",
+    "name": "Ahmed Siddiqui",
+    "email": "ahmed.siddiqui034@example.com",
+    "phone": "+92 310 6371047",
+    "years_experience": 8.1,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2018,
+    "skills": [
+      "deep_learning",
+      "docker",
+      "git",
+      "kubernetes",
+      "machine_learning",
+      "mlops",
+      "python"
+    ],
+    "true_skills": [
+      "deep_learning",
+      "docker",
+      "git",
+      "kubernetes",
+      "machine_learning",
+      "mlops",
+      "python"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C035": {
+    "file": "C035_Chloe_Ahmed.pdf",
+    "format": "scan",
+    "name": "Chloe Ahmed",
+    "email": "chloe.ahmed035@example.com",
+    "phone": "+92 326 7560950",
+    "years_experience": 5.7,
+    "degree": "BS Information Technology",
+    "grad_year": 2021,
+    "skills": [
+      "aws",
+      "computer_vision",
+      "docker",
+      "kubernetes",
+      "machine_learning",
+      "mlops",
+      "spark"
+    ],
+    "true_skills": [
+      "aws",
+      "computer_vision",
+      "docker",
+      "kubernetes",
+      "machine_learning",
+      "mlops",
+      "spark"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C036": {
+    "file": "C036_Wei_Ahmed.pdf",
+    "format": "pdf",
+    "name": "Wei Ahmed",
+    "email": "wei.ahmed036@example.com",
+    "phone": "+92 332 1945085",
+    "years_experience": 5.2,
+    "degree": "MS Data Science",
+    "grad_year": 2021,
+    "skills": [
+      "aws",
+      "computer_vision",
+      "deep_learning",
+      "docker",
+      "gcp",
+      "kubernetes",
+      "machine_learning",
+      "python"
+    ],
+    "true_skills": [
+      "aws",
+      "computer_vision",
+      "deep_learning",
+      "docker",
+      "gcp",
+      "kubernetes",
+      "machine_learning",
+      "python"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "education",
+      "personal"
+    ]
+  },
+  "C037": {
+    "file": "C037_Mahnoor_Nguyen.docx",
+    "format": "docx",
+    "name": "Mahnoor Nguyen",
+    "email": "mahnoor.nguyen037@example.com",
+    "phone": "+92 334 3893851",
+    "years_experience": 2.5,
+    "degree": "MBA",
+    "grad_year": 2024,
+    "skills": [
+      "agile",
+      "leadership",
+      "product_management"
+    ],
+    "true_skills": [
+      "agile",
+      "leadership",
+      "product_management"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C038": {
+    "file": "C038_Faisal_Garcia.pdf",
+    "format": "pdf",
+    "name": "Faisal Garcia",
+    "email": "faisal.garcia038@example.com",
+    "phone": "+92 334 3101118",
+    "years_experience": 2.8,
+    "degree": "MS Computer Science",
+    "grad_year": 2023,
+    "skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C039": {
+    "file": "C039_Olivia_Javed.docx",
+    "format": "docx",
+    "name": "Olivia Javed",
+    "email": "olivia.javed039@example.com",
+    "phone": "+92 308 5307726",
+    "years_experience": 13.3,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2013,
+    "skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "sql"
+    ],
+    "true_skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "sql"
+    ],
+    "n_positions": 4,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C040": {
+    "file": "C040_Daniel_Nguyen.pdf",
+    "format": "scan",
+    "name": "Daniel Nguyen",
+    "email": "daniel.nguyen040@example.com",
+    "phone": "+92 312 4624549",
+    "years_experience": 3.3,
+    "degree": "BS Accounting and Finance",
+    "grad_year": 2023,
+    "skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "true_skills": [
+      "agile",
+      "communication",
+      "data_analysis",
+      "product_management",
+      "sql",
+      "ux_research"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C041": {
+    "file": "C041_Noah_Smith.pdf",
+    "format": "pdf",
+    "name": "Noah Smith",
+    "email": "noah.smith041@example.com",
+    "phone": "+92 315 8275056",
+    "years_experience": 1.4,
+    "degree": "BS Computer Science",
+    "grad_year": 2025,
+    "skills": [
+      "aws",
+      "django",
+      "kubernetes",
+      "python",
+      "rest_api",
+      "sql"
+    ],
+    "true_skills": [
+      "aws",
+      "django",
+      "kubernetes",
+      "python",
+      "rest_api",
+      "sql"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C042": {
+    "file": "C042_Emily_Garcia.docx",
+    "format": "docx",
+    "name": "Emily Garcia",
+    "email": "emily.garcia042@example.com",
+    "phone": "+92 329 9214437",
+    "years_experience": 3.9,
+    "degree": "MS Computer Science",
+    "grad_year": 2023,
+    "skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "communication",
+      "data_analysis",
+      "data_viz",
+      "etl",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C043": {
+    "file": "C043_Priya_Malik.pdf",
+    "format": "pdf",
+    "name": "Priya Malik",
+    "email": "priya.malik043@example.com",
+    "phone": "+92 323 8016965",
+    "years_experience": 3.2,
+    "degree": "BS Computer Science",
+    "grad_year": 2022,
+    "skills": [
+      "computer_vision",
+      "deep_learning",
+      "gcp",
+      "kubernetes",
+      "machine_learning",
+      "mlops"
+    ],
+    "true_skills": [
+      "computer_vision",
+      "deep_learning",
+      "gcp",
+      "kubernetes",
+      "machine_learning",
+      "mlops"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "education"
+    ]
+  },
+  "C044": {
+    "file": "C044_Ayesha_Sheikh.pdf",
+    "format": "pdf",
+    "name": "Ayesha Sheikh",
+    "email": "ayesha.sheikh044@example.com",
+    "phone": "+92 301 5795781",
+    "years_experience": 4.3,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2022,
+    "skills": [
+      "aws",
+      "linux",
+      "monitoring",
+      "networking",
+      "python",
+      "security"
+    ],
+    "true_skills": [
+      "aws",
+      "linux",
+      "monitoring",
+      "networking",
+      "python",
+      "security"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C045": {
+    "file": "C045_Chloe_Garcia.pdf",
+    "format": "scan",
+    "name": "Chloe Garcia",
+    "email": "chloe.garcia045@example.com",
+    "phone": "+92 322 9618195",
+    "years_experience": 3.8,
+    "degree": "BS Information Technology",
+    "grad_year": 2023,
+    "skills": [
+      "linux",
+      "monitoring",
+      "networking",
+      "security"
+    ],
+    "true_skills": [
+      "linux",
+      "monitoring",
+      "networking",
+      "security"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C046": {
+    "file": "C046_Faisal_Javed.pdf",
+    "format": "pdf",
+    "name": "Faisal Javed",
+    "email": "faisal.javed046@example.com",
+    "phone": "+92 325 2797914",
+    "years_experience": 6.8,
+    "degree": "BS Computer Science",
+    "grad_year": 2020,
+    "skills": [
+      "git",
+      "ios",
+      "rest_api",
+      "testing"
+    ],
+    "true_skills": [
+      "git",
+      "ios",
+      "rest_api",
+      "testing"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C047": {
+    "file": "C047_Nida_Brown.docx",
+    "format": "docx",
+    "name": "Nida Brown",
+    "email": "nida.brown047@example.com",
+    "phone": "+92 332 3346703",
+    "years_experience": 1.6,
+    "degree": "BS Electrical Engineering",
+    "grad_year": 2025,
+    "skills": [
+      "ci_cd",
+      "docker",
+      "git",
+      "go",
+      "graphql",
+      "kubernetes",
+      "microservices",
+      "rest_api",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "ci_cd",
+      "docker",
+      "git",
+      "go",
+      "graphql",
+      "kubernetes",
+      "microservices",
+      "rest_api",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education"
+    ]
+  },
+  "C048": {
+    "file": "C048_Maryam_Sheikh.pdf",
+    "format": "pdf",
+    "name": "Maryam Sheikh",
+    "email": "maryam.sheikh048@example.com",
+    "phone": "+92 300 3116002",
+    "years_experience": 2.6,
+    "degree": "BS Computer Science",
+    "grad_year": 2024,
+    "skills": [
+      "communication",
+      "data_viz",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "true_skills": [
+      "communication",
+      "data_viz",
+      "python",
+      "sql",
+      "statistics"
+    ],
+    "n_positions": 2,
+    "sections": [
+      "summary",
+      "experience",
+      "education"
+    ]
+  },
+  "C049": {
+    "file": "C049_Lucas_Silva.docx",
+    "format": "docx",
+    "name": "Lucas Silva",
+    "email": "lucas.silva049@example.com",
+    "phone": "+92 333 8950602",
+    "years_experience": 5.9,
+    "degree": "BS Software Engineering",
+    "grad_year": 2020,
+    "skills": [
+      "aws",
+      "azure",
+      "docker",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "true_skills": [
+      "aws",
+      "azure",
+      "docker",
+      "kubernetes",
+      "linux",
+      "terraform"
+    ],
+    "n_positions": 3,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  },
+  "C050": {
+    "file": "C050_Anika_Brown.pdf",
+    "format": "scan",
+    "name": "Anika Brown",
+    "email": "anika.brown050@example.com",
+    "phone": "+92 313 6640128",
+    "years_experience": 1.7,
+    "degree": "BS Computer Science",
+    "grad_year": 2024,
+    "skills": [
+      "agile",
+      "aws",
+      "graphql",
+      "node",
+      "react",
+      "rest_api",
+      "typescript"
+    ],
+    "true_skills": [
+      "agile",
+      "aws",
+      "graphql",
+      "node",
+      "react",
+      "rest_api",
+      "typescript"
+    ],
+    "n_positions": 1,
+    "sections": [
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "personal"
+    ]
+  }
+}
